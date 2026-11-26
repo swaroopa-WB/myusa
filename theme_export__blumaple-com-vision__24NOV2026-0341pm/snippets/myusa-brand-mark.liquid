@@ -1,0 +1,5 @@
+{%- if logo != blank -%}
+  {{ logo | image_url: width: 160 | image_tag: widths: '80, 160', sizes: '80px', loading: 'lazy', alt: name }}
+{%- else -%}
+  {{ name | escape }}
+{%- endif -%}

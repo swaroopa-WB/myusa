@@ -1,0 +1,182 @@
+<section class="hero">
+  <div class="stars" data-marketplace-stars aria-hidden="true"></div>
+
+  <!-- Route SVG -->
+  <svg class="route-svg" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice">
+    <defs>
+      <linearGradient id="routeGrad-{{ section.id }}" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" style="stop-color:rgba(255,255,255,0);stop-opacity:0"/>
+        <stop offset="50%" style="stop-color:rgba(255,255,255,0.12);stop-opacity:1"/>
+        <stop offset="100%" style="stop-color:rgba(255,255,255,0);stop-opacity:0"/>
+      </linearGradient>
+    </defs>
+    <!-- Globe circles -->
+    <circle cx="600" cy="350" r="280" stroke="rgba(255,255,255,0.04)" fill="none" stroke-width="1"/>
+    <circle cx="600" cy="350" r="200" stroke="rgba(255,255,255,0.04)" fill="none" stroke-width="1"/>
+    <circle cx="600" cy="350" r="120" stroke="rgba(255,255,255,0.04)" fill="none" stroke-width="1"/>
+    <!-- Route lines -->
+    <path d="M 200 500 Q 500 100 900 300" stroke="url(#routeGrad-{{ section.id }})" stroke-width="2" fill="none" stroke-dasharray="8,6"/>
+    <path d="M 150 400 Q 450 150 950 400" stroke="rgba(179,25,66,0.3)" stroke-width="1.5" fill="none" stroke-dasharray="4,4"/>
+    <!-- Dots -->
+    <circle cx="200" cy="500" r="6" fill="rgba(179,25,66,0.6)"/>
+    <circle cx="900" cy="300" r="6" fill="rgba(255,255,255,0.6)"/>
+    <text x="220" y="520" fill="rgba(255,255,255,0.5)" font-size="12" font-family="DM Sans">🇮🇳 India</text>
+    <text x="880" y="288" fill="rgba(255,255,255,0.5)" font-size="12" font-family="DM Sans">🇺🇸 USA</text>
+  </svg>
+
+  <div class="hero-content">
+    <div class="hero-eyebrow">🛫 Cross-Border Shopping · USA to India</div>
+    <div class="hero-title-small">Shop like you're in</div>
+    <h1 class="hero-title">
+      <span>AMERICA</span><br>
+      <span class="hero-title-red">RIGHT NOW</span>
+    </h1>
+    <p class="hero-sub">
+      Authentic American brands. Latest tech, premium beauty, everyday essentials — all air-shipped directly to your doorstep in India.
+    </p>
+    <div class="hero-cta-row">
+      <a class="btn-hero" href="{% render 'myusa-catalog-url', destination: section.settings.shop_link %}">
+        🛍️ Shop Now
+      </a>
+      <a class="btn-hero-outline" href="{{ section.settings.track_link | default: routes.account_url }}">
+        ✈ Track Shipment
+      </a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="stat-number">5K+</div>
+        <div class="stat-label">US Brands</div>
+      </div>
+      <div class="stat">
+        <div class="stat-number">50K+</div>
+        <div class="stat-label">Products</div>
+      </div>
+      <div class="stat">
+        <div class="stat-number">7–10</div>
+        <div class="stat-label">Day Delivery</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="scene-container">
+      <!-- Plane -->
+      <div class="plane-wrapper" style="top:10%;left:15%;">
+        <svg width="220" height="80" viewBox="0 0 220 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Body -->
+          <ellipse cx="110" cy="42" rx="90" ry="22" fill="#ECEFF8"/>
+          <!-- Nose -->
+          <path d="M195 42 Q215 42 218 42 Q215 38 195 35 Z" fill="#D0D8F0"/>
+          <!-- Tail -->
+          <path d="M25 42 Q10 42 5 42 L15 35 Q20 28 30 36 Z" fill="#ECEFF8"/>
+          <!-- Windows row -->
+          <g fill="var(--blue)" opacity="0.7">
+            <circle cx="85" cy="40" r="5"/>
+            <circle cx="105" cy="40" r="5"/>
+            <circle cx="125" cy="40" r="5"/>
+            <circle cx="145" cy="40" r="5"/>
+            <circle cx="165" cy="40" r="5"/>
+          </g>
+          <!-- Main wing -->
+          <path d="M 80 45 Q 120 80 135 70 L 120 45 Z" fill="white" stroke="#D0D8F0" stroke-width="1"/>
+          <!-- Tail wing -->
+          <path d="M 28 40 Q 20 20 28 18 L 38 38 Z" fill="white" stroke="#D0D8F0" stroke-width="1"/>
+          <!-- US flag stripe -->
+          <rect x="40" y="32" width="120" height="4" rx="2" fill="var(--red)" opacity="0.6"/>
+          <!-- Stars on tail -->
+          <text x="10" y="55" font-size="14" opacity="0.8">🇺🇸</text>
+        </svg>
+      </div>
+
+      <!-- Packages -->
+      <div class="pkg-stack" style="bottom:5%;right:5%;">
+        <!-- Big box -->
+        <svg width="130" height="110" viewBox="0 0 130 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Box body -->
+          <rect x="10" y="40" width="110" height="70" rx="6" fill="#0A3161"/>
+          <!-- Box lid -->
+          <rect x="5" y="30" width="120" height="20" rx="4" fill="#0d3f7c"/>
+          <!-- Tape -->
+          <rect x="55" y="28" width="20" height="24" rx="2" fill="var(--red)" opacity="0.8"/>
+          <!-- Label -->
+          <rect x="22" y="58" width="86" height="38" rx="4" fill="white" opacity="0.1"/>
+          <rect x="28" y="64" width="50" height="6" rx="3" fill="white" opacity="0.3"/>
+          <rect x="28" y="74" width="36" height="4" rx="2" fill="white" opacity="0.2"/>
+          <text x="22" y="103" font-size="18" opacity="0.9">🛍️</text>
+          <!-- Stars on box -->
+          <text x="78" y="103" font-size="16">🇺🇸</text>
+        </svg>
+
+        <!-- Small box -->
+        <svg width="80" height="70" viewBox="0 0 80 70" style="margin-right:30px;" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="8" y="22" width="64" height="44" rx="4" fill="var(--red)"/>
+          <rect x="4" y="16" width="72" height="14" rx="3" fill="#d01f45"/>
+          <rect x="34" y="14" width="12" height="18" rx="2" fill="#fff" opacity="0.4"/>
+          <text x="14" y="56" font-size="22">📦</text>
+        </svg>
+      </div>
+
+      <!-- Badge 1 - Air Certified -->
+      <div class="hero-badge" style="top:5%;right:0%;animation-delay:.5s;">
+        <div class="hero-badge-icon">✅</div>
+        <div class="hero-badge-text">
+          <div class="hero-badge-title">100% Authentic</div>
+          <div class="hero-badge-sub">Direct from USA brands</div>
+        </div>
+      </div>
+
+      <!-- Badge 2 - Delivery -->
+      <div class="hero-badge" style="bottom:25%;left:0%;animation-delay:1.2s;">
+        <div class="hero-badge-icon">✈️</div>
+        <div class="hero-badge-text">
+          <div class="hero-badge-title">Air Shipped</div>
+          <div class="hero-badge-sub">7–10 days to India</div>
+        </div>
+      </div>
+
+      <!-- Floating product card -->
+      {% assign spotlight = section.settings.spotlight | default: collections.all.products.first %}
+      {% if spotlight != blank %}
+      <div style="position:absolute;top:40%;left:30%;background:white;border-radius:16px;padding:16px;box-shadow:0 16px 50px rgba(0,0,0,0.25);animation:badgeFloat 6s ease-in-out infinite;animation-delay:2s;z-index:8;">
+        {% if spotlight.featured_image != blank %}
+          {{ spotlight.featured_image | image_url: width: 128 | image_tag: class: 'marketplace-spotlight-image', loading: 'lazy' }}
+        {% else %}
+          <div style="font-size:40px;margin-bottom:8px;text-align:center;">📦</div>
+        {% endif %}
+        <div style="font-size:11px;color:var(--red);font-weight:700;text-transform:uppercase;letter-spacing:.08em;"> {{ spotlight.vendor | escape }}</div>
+        <div style="font-size:13px;font-weight:700;color:var(--blue);margin-bottom:4px;"><a href="{{ spotlight.url }}">{{ spotlight.title | escape }}</a></div>
+        <div style="font-size:15px;font-weight:800;color:var(--text-dark);">{{ spotlight.price | money }}</div>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Marketplace hero",
+  "class": "marketplace-content",
+  "settings": [
+    {
+      "type": "url",
+      "id": "shop_link",
+      "label": "Shop now link"
+    },
+    {
+      "type": "url",
+      "id": "track_link",
+      "label": "Order tracking link"
+    },
+    {
+      "type": "product",
+      "id": "spotlight",
+      "label": "Floating product"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Marketplace hero"
+    }
+  ]
+}
+{% endschema %}

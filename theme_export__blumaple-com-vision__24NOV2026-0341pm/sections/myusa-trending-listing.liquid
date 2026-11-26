@@ -1,0 +1,171 @@
+<div class="marketplace-trending-breadcrumbs">
+  <nav aria-label="Breadcrumb">
+    <a href="{{ routes.root_url }}">Home</a>
+    <span aria-hidden="true">/</span>
+    <a href="{{ routes.all_products_collection_url }}">Shop</a>
+    <span aria-hidden="true">/</span>
+    <span aria-current="page">Trending from the USA</span>
+  </nav>
+</div>
+
+<section class="marketplace-content marketplace-trending-page">
+  <div class="marketplace-trending-page-inner">
+    <header class="marketplace-trending-page-header">
+      <p class="marketplace-trending-page-kicker">Popular right now</p>
+      <h1>{{ section.settings.heading | escape }}</h1>
+      <p class="marketplace-trending-page-description">{{ section.settings.description | escape }}</p>
+    </header>
+
+    <div class="marketplace-trending-layout">
+      <aside class="marketplace-trending-filters" aria-label="Filter trending products">
+        <div class="marketplace-trending-filters-heading">
+          <h2>Filter picks</h2>
+          <a href="{{ collection.url }}?sort_by=best-selling&amp;view=trending">Clear</a>
+        </div>
+        <form action="{{ collection.url }}" method="get">
+          <input type="hidden" name="view" value="trending">
+          <input type="hidden" name="sort_by" value="best-selling">
+          {% assign has_brand_filter = false %}
+          {% assign has_price_filter = false %}
+          {% for filter in collection.filters %}
+            {% assign filter_label = filter.label | downcase %}
+            {% if filter.type == 'list' %}
+              {% if filter_label contains 'brand' or filter_label contains 'vendor' %}
+                {% assign has_brand_filter = true %}
+                <details class="marketplace-trending-filter-group" open>
+                  <summary>Brand</summary>
+                  <ul role="list">
+                    {% for value in filter.values %}
+                      <li>
+                        <label>
+                          <input type="checkbox" name="{{ value.param_name | escape }}" value="{{ value.value | escape }}" {% if value.active %}checked{% endif %} {% if value.count == 0 and value.active == false %}disabled{% endif %}>
+                          <span>{{ value.label | escape }}</span>
+                          <small>{{ value.count }}</small>
+                        </label>
+                      </li>
+                    {% endfor %}
+                  </ul>
+                </details>
+              {% endif %}
+            {% elsif filter.type == 'price_range' %}
+              {% assign has_price_filter = true %}
+              <details class="marketplace-trending-filter-group" open>
+                <summary>Price</summary>
+                <div class="marketplace-trending-price-fields">
+                  <label>
+                    <span>Minimum</span>
+                    <input type="number" name="{{ filter.min_value.param_name | escape }}" min="0" step="1" placeholder="₹0" value="{% if filter.min_value.value %}{{ filter.min_value.value | money_without_currency | replace: ',', '' }}{% endif %}">
+                  </label>
+                  <label>
+                    <span>Maximum</span>
+                    <input type="number" name="{{ filter.max_value.param_name | escape }}" min="0" step="1" placeholder="{{ filter.range_max | money_without_currency | replace: ',', '' }}" value="{% if filter.max_value.value %}{{ filter.max_value.value | money_without_currency | replace: ',', '' }}{% endif %}">
+                  </label>
+                </div>
+              </details>
+            {% endif %}
+          {% endfor %}
+          {% unless has_brand_filter %}
+            {% assign fallback_brands = 'ASUS|Audio-Technica|Beats|Bose|Braun|Casio|Corsair|Crucial|Edifier|Fitbit|Fossil|Fujifilm|Garmin|GL.iNet|Google|HP|Insta360|JBL|Logitech|Samsung|Sony' | split: '|' %}
+            <details class="marketplace-trending-filter-group" open>
+              <summary>Brand</summary>
+              <ul role="list">
+                {% for brand in fallback_brands %}
+                  <li>
+                    <label>
+                      <input type="checkbox" name="filter.p.m.custom.brand_name" value="{{ brand | escape }}">
+                      <span>{{ brand | escape }}</span>
+                    </label>
+                  </li>
+                {% endfor %}
+              </ul>
+            </details>
+          {% endunless %}
+          {% unless has_price_filter %}
+            <details class="marketplace-trending-filter-group" open>
+              <summary>Price</summary>
+              <div class="marketplace-trending-price-fields">
+                <label>
+                  <span>Minimum</span>
+                  <input type="number" name="filter.v.price.gte" min="0" step="1" placeholder="₹0">
+                </label>
+                <label>
+                  <span>Maximum</span>
+                  <input type="number" name="filter.v.price.lte" min="0" step="1" placeholder="Max">
+                </label>
+              </div>
+            </details>
+          {% endunless %}
+          <button class="marketplace-trending-apply" type="submit">Apply filters</button>
+        </form>
+      </aside>
+
+      <div class="marketplace-trending-results">
+        {% if collection.products_count > 0 %}
+          <p class="marketplace-trending-results-label">Popular picks{% if collection.products_count > section.settings.products_to_show %}<span> · Showing {{ section.settings.products_to_show }} of {{ collection.products_count }}</span>{% endif %}</p>
+          <ul class="marketplace-trending-page-grid" role="list" style="--trending-columns: {{ section.settings.columns_desktop }};">
+            {% for product in collection.products limit: section.settings.products_to_show %}
+              <li class="marketplace-trending-page-card">
+                {% render 'myusa-product-card', item: product, collection_grid: true, collection_columns: section.settings.columns_desktop %}
+              </li>
+            {% endfor %}
+          </ul>
+        {% else %}
+          <div class="marketplace-trending-page-empty">
+            <h2>No trending picks match those filters</h2>
+            <p>Try another brand or price range.</p>
+          </div>
+        {% endif %}
+      </div>
+    </div>
+
+    {% if section.settings.show_all_link %}
+      <div class="marketplace-trending-page-footer">
+        <a href="{{ routes.all_products_collection_url }}">Shop all products <span aria-hidden="true">→</span></a>
+      </div>
+    {% endif %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Trending products",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Trending from the USA"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description",
+      "default": "Customer-favorite finds from the USA, delivered to India."
+    },
+    {
+      "type": "range",
+      "id": "products_to_show",
+      "min": 4,
+      "max": 24,
+      "step": 4,
+      "default": 12,
+      "label": "Products to show"
+    },
+    {
+      "type": "range",
+      "id": "columns_desktop",
+      "min": 2,
+      "max": 5,
+      "step": 1,
+      "default": 4,
+      "label": "Desktop columns"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_all_link",
+      "label": "Show shop all products link",
+      "default": true
+    }
+  ]
+}
+{% endschema %}

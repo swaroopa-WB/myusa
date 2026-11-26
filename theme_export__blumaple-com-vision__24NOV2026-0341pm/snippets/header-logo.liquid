@@ -1,0 +1,7 @@
+<a class="logolink myusa-brand-logo" href="{{ routes.root_url }}" aria-label="MY USA Marketplace">
+	{% if header_settings.logo != blank %}
+		{{ header_settings.logo | image_url: width: 400 | image_tag: class: 'logoimg', alt: shop.name, widths: '200, 300, 400' }}
+	{% else %}
+		<span class="myusa-wordmark" aria-hidden="true"><span>MY<span>U</span>SA</span><small>MARKETPLACE</small></span>
+	{% endif %}
+</a>

@@ -1,0 +1,37 @@
+<svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  {% case category %}
+    {% when 'Personal Audio' %}
+      <path d="M3 14v-2a9 9 0 0 1 18 0v2"/>
+      <rect x="3" y="13" width="4" height="7" rx="2"/><rect x="17" y="13" width="4" height="7" rx="2"/>
+    {% when 'Home Audio' %}
+      <rect x="6" y="2" width="12" height="20" rx="2"/><circle cx="12" cy="8" r="1.5"/><circle cx="12" cy="16" r="3"/>
+    {% when 'Cameras' %}
+      <path d="M3 6h4l2-3h6l2 3h4v14H3z"/><circle cx="12" cy="13" r="4"/>
+    {% when 'Camera Gear' %}
+      <rect x="5" y="2" width="14" height="6" rx="1"/><path d="M12 8v13M11 8 5 22M13 8l6 14"/>
+    {% when 'Security & Surveillance' %}
+      <path d="M12 2 4 5v6c0 5 3 8 8 11 5-3 8-6 8-11V5zM8 12l3 3 5-6"/>
+    {% when 'Peripherals' %}
+      <rect x="2" y="5" width="20" height="14" rx="2"/><path d="M6 9h1m4 0h1m4 0h2M6 13h1m4 0h1m4 0h2M7 16h10"/>
+    {% when 'Core Components' %}
+      <rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9" y="9" width="6" height="6" rx="1"/><path d="M9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3"/>
+    {% when 'Storage & Data' %}
+      <ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>
+    {% when 'Phone Essentials' %}
+      <rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10 5h4m-3 14h2"/>
+    {% when 'Smart Devices' %}
+      <rect x="6" y="6" width="12" height="12" rx="3"/><path d="m9 6 1-4h4l1 4m-6 12 1 4h4l1-4m-3-9v3l2 1"/>
+    {% when 'Wellness & Grooming' %}
+      <path d="M9 2h6m-5 0v5m4-5v5M9 7h6a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2zm3 5v5m-2.5-2.5h5"/>
+    {% when 'Domestic Essentials' %}
+      <path d="m2 11 10-8 10 8M5 10v11h14V10m-9 11v-6h4v6"/>
+    {% when 'Fashion & Accessories' %}
+      <path d="m8 4-5 3 2 5 3-1v9h8v-9l3 1 2-5-5-3a4 4 0 0 1-8 0z"/>
+    {% when 'Bags' %}
+      <path d="M4 7h16l2 14H2zM8 9V6a4 4 0 0 1 8 0v3"/>
+    {% when 'Drinkware' %}
+      <path d="M6 7h11l-1 14H7zM5 7h13m-8 0 1-4h5"/>
+    {% when 'Tools & Components' %}
+      <path d="M14 7a5 5 0 0 0-6-5l3 3-4 4-3-3a5 5 0 0 0 6 6l8 8a2 2 0 1 0 3-3l-8-8z"/>
+  {% endcase %}
+</svg>

@@ -1,0 +1,121 @@
+<header class="marketplace-header">
+  <div class="header-inner">
+    <a class="logo" href="{{ routes.root_url }}">
+      {% render 'myusa-logo', logo: section.settings.logo %}
+    </a>
+
+    <form class="search-bar" action="{{ routes.search_url }}" method="get" role="search" autocomplete="off">
+      <svg class="marketplace-search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 4 4"/></svg>
+      <input type="search" name="q" autocomplete="off" value="{% unless search.terms == '*' or search.terms == 'tag:trending' %}{{ search.terms | escape }}{% endunless %}" aria-label="Search products and brands" placeholder="Find your favorite brands and products from the USA" required>
+      <input type="hidden" name="type" value="product">
+      <button type="submit">Search</button>
+    </form>
+
+    <div class="header-actions">
+      {% if shop.customer_accounts_enabled %}
+        {% assign sign_in_url = routes.storefront_login_url | default: routes.account_login_url %}
+        <a class="marketplace-account-trigger" href="{% if customer %}{{ routes.account_url }}{% else %}{{ sign_in_url | escape }}{% endif %}"{% unless customer %} data-account-open aria-haspopup="dialog"{% endunless %}>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+              <circle cx="12" cy="8" r="3.5"/>
+              <path d="M5 20v-1a7 7 0 0 1 14 0v1"/>
+            </svg>
+          <span>Account</span>
+        </a>
+      {% endif %}
+      <a class="marketplace-cart-link" href="{{ routes.cart_url }}" id="cart-drawer-toggle">
+        <svg class="marketplace-cart-icon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M2 3h2l2.4 11h12.8L22 6H5"/>
+          <circle cx="8" cy="19" r="1.5"/>
+          <circle cx="18" cy="19" r="1.5"/>
+        </svg>
+        <span class="marketplace-cart-label">
+          Cart <span class="marketplace-cart-count thb-item-count" aria-live="polite">{% if cart.item_count == 0 %}<span class="cart-count-empty">0</span>{% else %}{{ cart.item_count }}{% endif %}</span>
+        </span>
+      </a>
+    </div>
+  </div>
+
+{% assign main_menu = section.settings.menu | default: linklists['main-menu'] %}
+{% if main_menu.links.size > 0 %}
+  <nav class="marketplace-nav" aria-label="Main navigation">
+    <ul class="nav-inner">
+      {% render 'myusa-nav-links', links: main_menu.links %}
+    </ul>
+  </nav>
+{% endif %}
+</header>
+
+{% if shop.customer_accounts_enabled and customer == blank %}
+  <dialog class="marketplace-account-dialog" aria-labelledby="AccountTitle-{{ section.id }}" data-account-dialog>
+    <div class="marketplace-account-main">
+      <div class="marketplace-account-dialog-header">
+        <h2 id="AccountTitle-{{ section.id }}">Sign in</h2>
+        <form method="dialog">
+          <button type="submit" aria-label="Close account dialog">✕</button>
+        </form>
+      </div>
+      {% if routes.storefront_login_url != blank %}
+        <form method="dialog" data-account-form data-sign-in-url="{{ sign_in_url | escape }}">
+          <label for="AccountEmail-{{ section.id }}">Email address</label>
+          <input id="AccountEmail-{{ section.id }}" type="email" name="email" autocomplete="email" required autofocus>
+          <button type="submit" class="btn-primary" disabled>Sign in</button>
+        </form>
+      {% else %}
+        <a class="btn-primary" href="{{ sign_in_url | escape }}">Continue to sign in</a>
+      {% endif %}
+    </div>
+    {% if routes.storefront_login_url != blank %}
+      <div class="marketplace-account-alternatives">
+        <div class="marketplace-account-providers">
+          <button class="marketplace-provider marketplace-provider-google" type="button" disabled>
+            <svg class="marketplace-provider-logo" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path fill="#4285F4" d="M43.6 24.5c0-1.4-.1-2.8-.4-4.1H24v7.8h11a9.4 9.4 0 0 1-4.1 6.2v5.1h6.6c3.9-3.6 6.1-8.8 6.1-15Z"/><path fill="#34A853" d="M24 44c5.5 0 10.1-1.8 13.5-4.9l-6.6-5.1c-1.8 1.2-4 2-6.9 2-5.3 0-9.8-3.6-11.4-8.4H5.8v5.3A20 20 0 0 0 24 44Z"/><path fill="#FBBC05" d="M12.6 27.6a12 12 0 0 1 0-7.2v-5.3H5.8a20 20 0 0 0 0 17.8l6.8-5.3Z"/><path fill="#EA4335" d="M24 12c3 0 5.7 1 7.8 3.1l5.8-5.8A19.4 19.4 0 0 0 24 4 20 20 0 0 0 5.8 15.1l6.8 5.3C14.2 15.6 18.7 12 24 12Z"/></svg>
+            Sign in with Google
+          </button>
+          <button class="marketplace-provider marketplace-provider-apple" type="button" disabled>
+            <svg class="marketplace-provider-logo marketplace-provider-logo--apple" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M16.37 12.24c.02 2.18 1.91 2.91 1.93 2.92-.02.05-.3 1.03-.99 2.04-.6.87-1.23 1.73-2.22 1.75-.97.02-1.28-.57-2.39-.57-1.1 0-1.45.55-2.37.59-.95.04-1.68-.94-2.29-1.8-1.25-1.8-2.2-5.08-.92-7.3a3.54 3.54 0 0 1 2.98-1.81c.93-.02 1.8.63 2.38.63.57 0 1.64-.78 2.76-.67.47.02 1.78.19 2.62 1.43-.07.04-1.56.91-1.54 2.79ZM14.56 5.94a3.25 3.25 0 0 0 .75-2.34 3.3 3.3 0 0 0-2.14 1.13 3.08 3.08 0 0 0-.77 2.25 2.76 2.76 0 0 0 2.16-1.04Z"/></svg>
+            Sign in with Apple
+          </button>
+        </div>
+        <p data-account-sign-in-footer>New to My USA Marketplace? <button type="button" data-account-mode="signup">Create an account</button></p>
+        <p data-account-sign-up-footer hidden>Already have an account? <button type="button" data-account-mode="signin">Sign in</button></p>
+      </div>
+    {% endif %}
+  </dialog>
+{% endif %}
+
+{% schema %}
+{
+  "name": "Marketplace header",
+  "class": "marketplace-chrome",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Logo"
+    },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Main menu"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_announcement",
+      "label": "Show announcement",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "shipping",
+      "label": "Shipping message",
+      "default": "On orders above \u20b915,000 \u00b7 Air delivery in 7\u201310 business days to India"
+    },
+    {
+      "type": "text",
+      "id": "authenticity",
+      "label": "Authenticity message",
+      "default": "100% Original \u00b7 All Import Duties Included"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,11 @@
+{
+  "sections": {
+    "trending-listing": {
+      "type": "myusa-trending-listing",
+      "settings": {}
+    }
+  },
+  "order": [
+    "trending-listing"
+  ]
+}

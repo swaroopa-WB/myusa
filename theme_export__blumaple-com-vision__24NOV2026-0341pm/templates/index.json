@@ -1,0 +1,58 @@
+{
+  "sections": {
+    "hero": {
+      "type": "myusa-hero",
+      "settings": {}
+    },
+    "journey": {
+      "type": "myusa-journey",
+      "settings": {}
+    },
+    "brands": {
+      "type": "myusa-brands",
+      "settings": {}
+    },
+    "featured": {
+      "type": "myusa-featured",
+      "settings": {}
+    },
+    "deals": {
+      "type": "myusa-deals",
+      "settings": {}
+    },
+    "trust": {
+      "type": "myusa-trust",
+      "settings": {}
+    },
+    "testimonials": {
+      "type": "myusa-testimonials",
+      "settings": {}
+    },
+    "newsletter": {
+      "type": "myusa-newsletter",
+      "settings": {}
+    },
+    "categorycarousel": {
+      "type": "myusa-carousel",
+      "settings": {}
+    },
+    "categoriesabove": {
+      "type": "myusa-category-tiles",
+      "settings": {
+        "category_group": "all"
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "journey",
+    "brands",
+    "categorycarousel",
+    "categoriesabove",
+    "featured",
+    "deals",
+    "trust",
+    "testimonials",
+    "newsletter"
+  ]
+}

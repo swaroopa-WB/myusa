@@ -1,0 +1,75 @@
+{% if section.blocks.size > 0 %}
+  <section class="testimonials-section">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag">Customer Love</div>
+        <h2 class="section-title">INDIANS WHO SHOP USA</h2>
+      </div>
+      <div class="testimonials-grid">
+        {% for block in section.blocks %}
+          {% assign initials = block.settings.name | split: ' ' %}
+          <article class="testimonial-card" {{ block.shopify_attributes }}>
+            <div class="testimonial-stars" role="img" aria-label="{{ block.settings.rating }} out of 5 stars">{% for star in (1..block.settings.rating) %}★{% endfor %}</div>
+            <p class="testimonial-text">{{ block.settings.quote | escape }}</p>
+            <div class="testimonial-author">
+              <div class="author-avatar" aria-hidden="true">{% for word in initials limit: 2 %}{{ word | slice: 0 | upcase | escape }}{% endfor %}</div>
+              <div>
+                <div class="author-name">{{ block.settings.name | escape }}</div>
+                {% if block.settings.location != blank %}
+                  <div class="author-city">📍 {{ block.settings.location | escape }}</div>
+                {% endif %}
+              </div>
+            </div>
+          </article>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+{% elsif request.design_mode %}
+  <p class="marketplace-editor-message">Add a testimonial block to show customer reviews.</p>
+{% endif %}
+
+{% schema %}
+{
+  "name": "Marketplace testimonials",
+  "class": "marketplace-content",
+  "max_blocks": 12,
+  "blocks": [
+    {
+      "type": "quote",
+      "name": "Testimonial",
+      "settings": [
+        {
+          "type": "textarea",
+          "id": "quote",
+          "label": "Quote"
+        },
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Customer name"
+        },
+        {
+          "type": "text",
+          "id": "location",
+          "label": "Location"
+        },
+        {
+          "type": "range",
+          "id": "rating",
+          "label": "Rating",
+          "min": 1,
+          "max": 5,
+          "step": 1,
+          "default": 5
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Marketplace testimonials"
+    }
+  ]
+}
+{% endschema %}

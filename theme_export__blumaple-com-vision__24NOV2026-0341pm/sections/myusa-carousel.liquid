@@ -1,0 +1,224 @@
+{% assign banner_keys = 'audio,computers,capture,smart-tech,lifestyle' | split: ',' %}
+{% assign target_handles = 'personal-audio,peripherals,camera-gear,cameras,smart-devices' | split: ',' %}
+<marketplace-carousel class="marketplace-carousel" role="region" aria-roledescription="carousel" aria-label="Shop featured categories">
+  {% for key in banner_keys %}
+    {% assign prefix = 'slide_' | append: forloop.index %}
+    {% assign title_key = prefix | append: '_title' %}
+    {% assign text_key = prefix | append: '_text' %}
+    {% assign button_key = prefix | append: '_button' %}
+    {% assign image_key = prefix | append: '_image' %}
+    {% assign collection_key = prefix | append: '_collection' %}
+    {% assign image = section.settings[image_key] %}
+    {% assign target_handle = target_handles[forloop.index0] %}
+    {% assign target_collection = section.settings[collection_key] | default: collections[target_handle] %}
+    {% assign collection_image = target_collection.image %}
+    {% if collection_image == blank and target_collection != blank %}
+      {% assign first_product = target_collection.products.first %}
+      {% assign collection_image = first_product.featured_image %}
+    {% endif %}
+    {% assign slide_image = image | default: collection_image %}
+    {% if target_collection != blank %}
+      {% assign slide_link = target_collection.url %}
+    {% else %}
+      {% assign slide_link = routes.collections_url | append: '/' | append: target_handle %}
+    {% endif %}
+    <article class="marketplace-carousel-slide" data-category-slide role="group" aria-roledescription="slide" aria-label="{{ forloop.index }} of {{ banner_keys.size }}"{% unless forloop.first %} hidden{% endunless %}>
+      <div class="marketplace-carousel-media">
+        {% if slide_link != blank %}<a href="{{ slide_link | escape }}" aria-label="Shop {{ section.settings[title_key] | escape }}">{% endif %}
+        {% if slide_image != blank %}
+          {{ slide_image | image_url: width: 2200 | image_tag: widths: '600, 900, 1400, 1800, 2200', sizes: '(max-width: 1448px) 96vw, 1400px', loading: 'lazy', alt: '' }}
+        {% endif %}
+        {% if slide_link != blank %}</a>{% endif %}
+      </div>
+      <div class="marketplace-carousel-copy">
+        <h2>{{ section.settings[title_key] | escape }}</h2>
+        <p>{{ section.settings[text_key] | escape }}</p>
+        {% if slide_link != blank %}<a href="{{ slide_link | escape }}">{{ section.settings[button_key] | escape }} <span aria-hidden="true">→</span></a>{% endif %}
+      </div>
+    </article>
+  {% endfor %}
+  <div class="marketplace-carousel-controls" data-category-controls hidden>
+    <button class="marketplace-carousel-arrow marketplace-carousel-prev" type="button" data-category-step="-1" aria-label="Previous slide">‹</button>
+    <div class="marketplace-carousel-dots" role="group" aria-label="Choose slide">
+      {% for key in banner_keys %}
+        <button type="button" data-category-index="{{ forloop.index0 }}" aria-label="Slide {{ forloop.index }}"{% if forloop.first %} aria-current="true"{% endif %}></button>
+      {% endfor %}
+    </div>
+    <button class="marketplace-carousel-arrow marketplace-carousel-next" type="button" data-category-step="1" aria-label="Next slide">›</button>
+    <span class="marketplace-carousel-status" role="status"></span>
+  </div>
+</marketplace-carousel>
+
+{% schema %}
+{
+  "name": "Marketplace carousel",
+  "class": "marketplace-content marketplace-carousel-section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Slide 1 · Personal Audio"
+    },
+    {
+      "type": "image_picker",
+      "id": "slide_1_image",
+      "label": "Banner image"
+    },
+    {
+      "type": "collection",
+      "id": "slide_1_collection",
+      "label": "Personal Audio collection"
+    },
+    {
+      "type": "text",
+      "id": "slide_1_title",
+      "label": "Heading",
+      "default": "Personal audio, made to move with you"
+    },
+    {
+      "type": "textarea",
+      "id": "slide_1_text",
+      "label": "Description",
+      "default": "Discover headphones, earbuds and portable sound from standout American brands."
+    },
+    {
+      "type": "text",
+      "id": "slide_1_button",
+      "label": "Button label",
+      "default": "Shop personal audio"
+    },
+    {
+      "type": "header",
+      "content": "Slide 2 · Peripherals"
+    },
+    {
+      "type": "image_picker",
+      "id": "slide_2_image",
+      "label": "Banner image"
+    },
+    {
+      "type": "collection",
+      "id": "slide_2_collection",
+      "label": "Peripherals collection"
+    },
+    {
+      "type": "text",
+      "id": "slide_2_title",
+      "label": "Heading",
+      "default": "Make your setup work harder"
+    },
+    {
+      "type": "textarea",
+      "id": "slide_2_text",
+      "label": "Description",
+      "default": "Explore keyboards, mice, displays and essential gear for your workspace."
+    },
+    {
+      "type": "text",
+      "id": "slide_2_button",
+      "label": "Button label",
+      "default": "Shop peripherals"
+    },
+    {
+      "type": "header",
+      "content": "Slide 3 · Camera Gear"
+    },
+    {
+      "type": "image_picker",
+      "id": "slide_3_image",
+      "label": "Banner image"
+    },
+    {
+      "type": "collection",
+      "id": "slide_3_collection",
+      "label": "Camera Gear collection"
+    },
+    {
+      "type": "text",
+      "id": "slide_3_title",
+      "label": "Heading",
+      "default": "Make every shot count"
+    },
+    {
+      "type": "textarea",
+      "id": "slide_3_text",
+      "label": "Description",
+      "default": "Explore cameras, lenses and creator gear for the moments you want to keep."
+    },
+    {
+      "type": "text",
+      "id": "slide_3_button",
+      "label": "Button label",
+      "default": "Shop camera gear"
+    },
+    {
+      "type": "header",
+      "content": "Slide 4 · Cameras"
+    },
+    {
+      "type": "image_picker",
+      "id": "slide_4_image",
+      "label": "Banner image"
+    },
+    {
+      "type": "collection",
+      "id": "slide_4_collection",
+      "label": "Cameras collection"
+    },
+    {
+      "type": "text",
+      "id": "slide_4_title",
+      "label": "Heading",
+      "default": "Bring your next shot to life"
+    },
+    {
+      "type": "textarea",
+      "id": "slide_4_text",
+      "label": "Description",
+      "default": "Browse cameras and creator-ready imaging from trusted US brands."
+    },
+    {
+      "type": "text",
+      "id": "slide_4_button",
+      "label": "Button label",
+      "default": "Shop cameras"
+    },
+    {
+      "type": "header",
+      "content": "Slide 5 · Smart Devices"
+    },
+    {
+      "type": "image_picker",
+      "id": "slide_5_image",
+      "label": "Banner image"
+    },
+    {
+      "type": "collection",
+      "id": "slide_5_collection",
+      "label": "Smart Devices collection"
+    },
+    {
+      "type": "text",
+      "id": "slide_5_title",
+      "label": "Heading",
+      "default": "A smarter everyday starts here"
+    },
+    {
+      "type": "textarea",
+      "id": "slide_5_text",
+      "label": "Description",
+      "default": "Discover connected devices and wearables selected for life in India."
+    },
+    {
+      "type": "text",
+      "id": "slide_5_button",
+      "label": "Button label",
+      "default": "Shop smart devices"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Marketplace carousel"
+    }
+  ]
+}
+{% endschema %}

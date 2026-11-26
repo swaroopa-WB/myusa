@@ -1,0 +1,188 @@
+<section class="brands-section" id="marketplace-brands">
+  <div class="container marketplace-brands-panel">
+    <div class="marketplace-brands-intro">
+      {% if section.settings.banner_image != blank %}
+        {{ section.settings.banner_image | image_url: width: 1100 | image_tag: class: 'marketplace-brands-image', widths: '360, 600, 900, 1100', sizes: '(max-width: 768px) 100vw, 45vw', loading: 'lazy', alt: '' }}
+      {% endif %}
+      <div class="marketplace-brands-copy">
+        <div class="marketplace-brands-title">
+          <h2>{{ section.settings.heading | escape }}</h2>
+          <a href="{% render 'myusa-catalog-url', destination: section.settings.shop_link %}">Shop brands <span aria-hidden="true">→</span></a>
+        </div>
+        <p>{{ section.settings.description | escape }}</p>
+        <ul class="marketplace-brands-highlights" role="list">
+          <li><span aria-hidden="true">✓</span> Authentic products</li>
+          <li><span aria-hidden="true">✈</span> Air-shipped from the USA</li>
+          <li><span aria-hidden="true">⌖</span> Delivery across India</li>
+          <li><span aria-hidden="true">↗</span> Tech, beauty and more</li>
+        </ul>
+      </div>
+    </div>
+    {% assign default_brands = 'Apple|Bose|Sony|Dell|Microsoft|Anker|Dyson|MAC|The Ordinary|Fossil|Nike|Samsonite|GoPro|Vitamix|Samsung' | split: '|' %}
+    <div class="brands-scroll">
+      <div class="brands-track">
+        {% for copy in (1..2) %}
+          <ul class="marketplace-brands-group" role="list"{% if copy == 2 %} aria-hidden="true"{% endif %}>
+            {% for block in section.blocks %}
+              <li class="brand-pill"{% if copy == 1 %} {{ block.shopify_attributes }}{% endif %}>
+                {% render 'myusa-brand-mark', name: block.settings.name, logo: block.settings.logo %}
+              </li>
+            {% else %}
+              {% for name in default_brands %}
+                <li class="brand-pill">{% render 'myusa-brand-mark', name: name %}</li>
+              {% endfor %}
+            {% endfor %}
+          </ul>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Marketplace brands",
+  "class": "marketplace-content",
+  "max_blocks": 30,
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Shop brands from the USA"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description",
+      "default": "Find familiar favorites across tech, beauty, home and lifestyle, sourced in the USA and delivered to India."
+    },
+    {
+      "type": "url",
+      "id": "shop_link",
+      "label": "Shop brands link"
+    },
+    {
+      "type": "image_picker",
+      "id": "banner_image",
+      "label": "Banner image"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "brand",
+      "name": "Brand",
+      "settings": [
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Brand name",
+          "default": "Brand"
+        },
+        {
+          "type": "image_picker",
+          "id": "logo",
+          "label": "Brand logo"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Marketplace brands",
+      "blocks": [
+        {
+          "type": "brand",
+          "settings": {
+            "name": "Apple"
+          }
+        },
+        {
+          "type": "brand",
+          "settings": {
+            "name": "Bose"
+          }
+        },
+        {
+          "type": "brand",
+          "settings": {
+            "name": "Sony"
+          }
+        },
+        {
+          "type": "brand",
+          "settings": {
+            "name": "Dell"
+          }
+        },
+        {
+          "type": "brand",
+          "settings": {
+            "name": "Microsoft"
+          }
+        },
+        {
+          "type": "brand",
+          "settings": {
+            "name": "Anker"
+          }
+        },
+        {
+          "type": "brand",
+          "settings": {
+            "name": "Dyson"
+          }
+        },
+        {
+          "type": "brand",
+          "settings": {
+            "name": "MAC"
+          }
+        },
+        {
+          "type": "brand",
+          "settings": {
+            "name": "The Ordinary"
+          }
+        },
+        {
+          "type": "brand",
+          "settings": {
+            "name": "Fossil"
+          }
+        },
+        {
+          "type": "brand",
+          "settings": {
+            "name": "Nike"
+          }
+        },
+        {
+          "type": "brand",
+          "settings": {
+            "name": "Samsonite"
+          }
+        },
+        {
+          "type": "brand",
+          "settings": {
+            "name": "GoPro"
+          }
+        },
+        {
+          "type": "brand",
+          "settings": {
+            "name": "Vitamix"
+          }
+        },
+        {
+          "type": "brand",
+          "settings": {
+            "name": "Samsung"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

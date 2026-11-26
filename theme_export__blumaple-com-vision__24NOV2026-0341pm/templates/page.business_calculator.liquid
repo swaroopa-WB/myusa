@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Business Price Calculator</title>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(to right, #ece9e6, #ffffff);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+    }
+
+    .calculator {
+      background: #fff;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      max-width: 420px;
+      width: 100%;
+    }
+
+    .calculator h2 {
+      margin-bottom: 20px;
+      color: #333;
+      text-align: center;
+    }
+
+    .form-group {
+      margin-bottom: 15px;
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 5px;
+      color: #444;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      font-size: 16px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      box-sizing: border-box;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      background-color: #2a9d8f;
+      color: white;
+      font-size: 16px;
+      font-weight: bold;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    button:hover {
+      background-color: #21867a;
+    }
+
+    .result {
+      margin-top: 20px;
+      font-size: 18px;
+      text-align: center;
+      font-weight: bold;
+      color: #2a9d8f;
+    }
+
+    #quoteHistory {
+      margin-top: 20px;
+      font-size: 14px;
+      color: #555;
+      max-height: 200px;
+      overflow-y: auto;
+      white-space: pre-wrap;
+      border-top: 1px solid #ccc;
+      padding-top: 10px;
+    }
+
+    #historyTitle {
+      margin-top: 30px;
+      font-size: 16px;
+      font-weight: 600;
+      color: #333;
+    }
+  </style>
+</head>
+<body>
+  <div class="calculator">
+    <h2>Business Price Calculator</h2>
+    <form id="quoteForm" onsubmit="event.preventDefault(); getQuote();">
+      <div class="form-group">
+        <label for="productCode">Product Code</label>
+        <input type="text" id="productCode" required />
+      </div>
+
+      <div class="form-group">
+        <label for="dollarPrice">Dollar Price ($)</label>
+        <input type="number" id="dollarPrice" step="0.01" required />
+      </div>
+
+      <div class="form-group">
+        <label for="weight">Weight (lbs)</label>
+        <input type="number" id="weight" step="0.01" required />
+      </div>
+
+      <div class="form-group">
+        <label for="comments">Add Comments</label>
+        <input style="height:100px;" type="text" id="comments" />
+      </div>
+
+      <div class="result" id="indianPrice">Our Deal Price: ₹0.00</div>
+      <button type="submit">Get Quote</button>
+    </form>
+
+    <div id="historyTitle" style="display: none;">Quote History:</div>
+    <div id="quoteHistory"></div>
+  </div>
+
+  <script>
+    const productCodeInput = document.getElementById("productCode");
+    const dollarPriceInput = document.getElementById("dollarPrice");
+    const weightInput = document.getElementById("weight");
+    const priceDisplay = document.getElementById("indianPrice");
+    const comments = document.getElementById("comments");
+
+    function calculatePrice() {
+      const dollar = parseFloat(dollarPriceInput.value) || 0;
+      const weight = parseFloat(weightInput.value) || 0;
+      const exchangeRate = 86;
+      const dealPrice = (((dollar * 2) + (weight * 7)) * exchangeRate).toFixed(2);
+      priceDisplay.textContent = "Our Deal Price: ₹" + dealPrice;
+      return dealPrice;
+    }
+
+    document.getElementById("quoteForm").oninput = calculatePrice;
+
+    function getQuote() {
+      const dealPrice = calculatePrice();
+
+      Swal.fire({
+        title: 'Your Contact Info',
+        html:
+          '<input id="swal-email" class="swal2-input" placeholder="Email">' +
+          '<input id="swal-phone" class="swal2-input" placeholder="Phone">',
+        showCancelButton: true,
+        confirmButtonText: 'Submit Quote',
+        preConfirm: () => {
+          const email = document.getElementById('swal-email').value;
+          const phone = document.getElementById('swal-phone').value;
+          if (!email || !phone) {
+            Swal.showValidationMessage('Please enter both email and phone');
+            return false;
+          }
+          return { email, phone };
+        }
+      }).then((result) => {
+        if (result.isConfirmed) {
+          const postData = {
+            productCode: productCodeInput.value,
+            dollarPrice: dollarPriceInput.value,
+            weight: weightInput.value,
+            email: result.value.email,
+            phone: result.value.phone,
+            comments: comments.value
+          };
+
+          fetch('https://daintreetech.in/IT/test6', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(postData)
+          })
+          .then(res => res.text())
+          .then(data => {
+            console.log("PHP Response:", data);
+            document.getElementById("quoteHistory").innerHTML = data;
+            document.getElementById("historyTitle").style.display = "block";
+            Swal.fire('Thanks for reaching out!', 'We will get back to you shortly.', 'success');
+            document.getElementById("quoteForm").reset();
+            priceDisplay.textContent = "Our Deal Price: ₹0.00";
+          });
+        }
+      });
+    }
+  </script>
+</body>
+</html>

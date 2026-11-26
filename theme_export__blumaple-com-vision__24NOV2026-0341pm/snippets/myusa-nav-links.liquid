@@ -1,0 +1,14 @@
+{% for link in links %}
+  <li class="marketplace-nav-entry">
+    {% if link.links.size > 0 %}
+      <details class="marketplace-nav-dropdown">
+        <summary class="nav-item">{{ link.title | escape }}</summary>
+        <ul class="marketplace-submenu">
+          {% render 'myusa-nav-links', links: link.links %}
+        </ul>
+      </details>
+    {% else %}
+      <a class="nav-item" href="{% render 'myusa-catalog-url', destination: link.url %}"{% if link.current %} aria-current="page"{% endif %}>{{ link.title | escape }}</a>
+    {% endif %}
+  </li>
+{% endfor %}

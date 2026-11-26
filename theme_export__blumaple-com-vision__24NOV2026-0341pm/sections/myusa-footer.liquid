@@ -1,0 +1,128 @@
+<footer class="marketplace-footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a class="logo" href="{{ routes.root_url }}">{% render 'myusa-logo', logo: section.settings.logo %}</a>
+      <p class="footer-desc">{{ section.settings.description | escape }}</p>
+      <div class="footer-social">
+        {% assign networks = 'facebook,instagram,twitter,youtube' | split: ',' %}
+        {% for network in networks %}
+          {% assign social_key = 'social_' | append: network | append: '_link' %}
+          {% if settings[social_key] != blank %}
+            <a class="social-btn" href="{{ settings[social_key] }}" aria-label="{{ network | capitalize }}">{% render 'svg-icons' with network %}</a>
+          {% endif %}
+        {% endfor %}
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">Shop</div>
+      <div class="footer-links">
+        {% if section.settings.shop_menu != blank %}
+          {% for link in section.settings.shop_menu.links %}
+            <a href="{{ link.url }}">{{ link.title | escape }}</a>
+          {% endfor %}
+        {% else %}
+          {% assign categories = 'Electronics,Beauty,Home & Kitchen,Fashion,Gaming,Health,Flash Deals' | split: ',' %}
+          {% for category in categories %}
+            {% assign handle = category | handleize %}
+            <a href="{% if collections[handle] != blank %}{{ collections[handle].url }}{% else %}{{ routes.search_url }}?type=product&amp;q={{ category | url_encode }}{% endif %}">{{ category | escape }}</a>
+          {% endfor %}
+        {% endif %}
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">Customer Help</div>
+      <div class="footer-links">
+        <a href="{{ routes.account_url }}">Track My Order</a>
+        {% for policy in shop.policies %}
+          {% if policy.body != blank %}<a href="{{ policy.url }}">{{ policy.title | escape }}</a>{% endif %}
+        {% endfor %}
+        {% for link in section.settings.help_menu.links %}
+          <a href="{{ link.url }}">{{ link.title | escape }}</a>
+        {% endfor %}
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">Company</div>
+      <div class="footer-links">
+        {% for link in section.settings.company_menu.links %}
+          <a href="{{ link.url }}">{{ link.title | escape }}</a>
+        {% else %}
+          <a href="{{ routes.root_url }}#marketplace-journey">How It Works</a>
+          <a href="{{ routes.root_url }}#marketplace-brands">Brand Partners</a>
+        {% endfor %}
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">Contact Us</div>
+      <div class="footer-links">
+        {% if section.settings.email != blank %}
+          <a href="mailto:{{ section.settings.email | escape }}">{{ section.settings.email | escape }}</a>
+        {% endif %}
+        {% if section.settings.phone != blank %}
+          <a href="tel:{{ section.settings.phone | escape }}">{{ section.settings.phone | escape }}</a>
+        {% endif %}
+        {% if section.settings.whatsapp != blank %}
+          <a href="{{ section.settings.whatsapp }}">WhatsApp Support</a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-bottom-left">© {{ 'now' | date: '%Y' }} {{ shop.name | escape }}. All rights reserved. · Proudly serving India from the USA 🇺🇸✈🇮🇳</div>
+    <div class="footer-bottom-right">
+      {% for type in shop.enabled_payment_types %}
+        <span class="pay-badge">{{ type | payment_type_svg_tag }}</span>
+      {% endfor %}
+    </div>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Marketplace footer",
+  "class": "marketplace-chrome",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Logo"
+    },
+    {
+      "type": "text",
+      "id": "description",
+      "label": "Brand description",
+      "default": "We bring America's best brands directly to Indian consumers \u2014 electronics, beauty, essentials, and more."
+    },
+    {
+      "type": "link_list",
+      "id": "shop_menu",
+      "label": "Shop menu"
+    },
+    {
+      "type": "link_list",
+      "id": "help_menu",
+      "label": "Help menu"
+    },
+    {
+      "type": "link_list",
+      "id": "company_menu",
+      "label": "Company menu"
+    },
+    {
+      "type": "text",
+      "id": "email",
+      "label": "Support email"
+    },
+    {
+      "type": "text",
+      "id": "phone",
+      "label": "Support phone"
+    },
+    {
+      "type": "url",
+      "id": "whatsapp",
+      "label": "WhatsApp link"
+    }
+  ]
+}
+{% endschema %}

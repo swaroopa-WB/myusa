@@ -1,0 +1,31 @@
+{%- assign category_menu = linklists['main-menu'] -%}
+{%- if category_menu.links.size > 0 -%}
+  <aside class="marketplace-collection-categories" aria-label="Browse by category">
+    <h2>Browse by category</h2>
+    <p>Choose a category to narrow the catalog.</p>
+    <div class="marketplace-collection-category-menu">
+      {%- for parent in category_menu.links -%}
+        {%- if parent.links.size > 0 -%}
+          <details>
+            <summary>{{ parent.title | strip | escape }}</summary>
+            <ul role="list">
+              {%- for group in parent.links -%}
+                {%- if group.type == 'collection_link' -%}
+                  <li><a href="{{ group.url }}">{{ group.title | strip | escape }}</a></li>
+                {%- elsif group.links.size > 0 -%}
+                  {%- for destination in group.links -%}
+                    {%- if destination.type == 'collection_link' -%}
+                      <li><a href="{{ destination.url }}">{{ destination.title | strip | escape }}</a></li>
+                    {%- endif -%}
+                  {%- endfor -%}
+                {%- endif -%}
+              {%- endfor -%}
+            </ul>
+          </details>
+        {%- elsif parent.type == 'collection_link' -%}
+          <a class="marketplace-collection-category-link" href="{{ parent.url }}">{{ parent.title | strip | escape }}</a>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+  </aside>
+{%- endif -%}

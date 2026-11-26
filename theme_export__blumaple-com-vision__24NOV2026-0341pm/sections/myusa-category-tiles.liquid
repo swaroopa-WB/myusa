@@ -1,0 +1,317 @@
+{% assign first_categories = 'Personal Audio|Home Audio|Cameras|Camera Gear|Security & Surveillance|Peripherals|Core Components|Storage & Data' %}
+{% assign second_categories = 'Phone Essentials|Smart Devices|Wellness & Grooming|Domestic Essentials|Fashion & Accessories|Bags|Drinkware|Tools & Components' %}
+{% case section.settings.category_group %}
+  {% when 'first' %}
+    {% assign categories = first_categories | split: '|' %}
+  {% when 'second' %}
+    {% assign categories = second_categories | split: '|' %}
+  {% else %}
+    {% assign categories = first_categories | append: '|' | append: second_categories | split: '|' %}
+{% endcase %}
+{% assign menu = linklists['main-menu'] %}
+
+<nav class="marketplace-category-tiles" aria-label="Shop by category">
+  <ul class="marketplace-category-grid" role="list">
+    {% for category in categories %}
+      {% assign image_key = 'tile_image_' | append: forloop.index %}
+      {% assign link_key = 'tile_link_' | append: forloop.index %}
+      {% assign tile_image = section.settings[image_key] %}
+      {% assign tile_link = section.settings[link_key] %}
+      {% assign category_handle = category | handleize %}
+      {% assign category_collection = collections[category_handle] %}
+      {% assign collection_image = category_collection.image %}
+      {% if collection_image == blank and category_collection != blank %}
+        {% assign first_product = category_collection.products.first %}
+        {% assign collection_image = first_product.featured_image %}
+      {% endif %}
+      {% assign category_image = tile_image | default: collection_image %}
+      {% unless tile_link contains '/collections/' %}
+        {% assign tile_link = blank %}
+        {% for parent in menu.links %}
+          {% assign category_link = parent.links | where: 'title', category | first %}
+          {% if category_link.url contains '/collections/' %}
+            {% assign tile_link = category_link.url %}
+            {% break %}
+          {% endif %}
+        {% endfor %}
+      {% endunless %}
+      {% if tile_link == blank %}
+        {% if category_collection != blank %}
+          {% assign tile_link = category_collection.url %}
+        {% else %}
+          {% capture tile_link %}{{ routes.collections_url }}/{{ category_handle }}{% endcapture %}
+        {% endif %}
+      {% endif %}
+      <li>
+        <a class="marketplace-category-tile" href="{{ tile_link | escape }}">
+          <div class="marketplace-category-art{% if category_image != blank %} marketplace-category-art--image{% endif %}">
+            {% if category_image != blank %}
+              {{ category_image | image_url: width: 480 | image_tag: widths: '160, 240, 320, 480', sizes: '(max-width: 520px) 50vw, (max-width: 900px) 25vw, 13vw', loading: 'lazy', alt: '' }}
+            {% else %}
+              {% render 'myusa-category-icon', category: category %}
+            {% endif %}
+          </div>
+          <span>{{ category | escape }}</span>
+        </a>
+      </li>
+    {% endfor %}
+  </ul>
+</nav>
+
+{% schema %}
+{
+  "name": "Marketplace categories",
+  "class": "marketplace-content marketplace-categories-section",
+  "settings": [
+    {
+      "type": "select",
+      "id": "category_group",
+      "label": "Category group",
+      "options": [
+        {
+          "value": "all",
+          "label": "All categories"
+        },
+        {
+          "value": "first",
+          "label": "Audio, cameras and computers"
+        },
+        {
+          "value": "second",
+          "label": "Smart tech, home and lifestyle"
+        }
+      ],
+      "default": "all"
+    },
+    {
+      "type": "header",
+      "content": "Tile 1"
+    },
+    {
+      "type": "image_picker",
+      "id": "tile_image_1",
+      "label": "Image"
+    },
+    {
+      "type": "url",
+      "id": "tile_link_1",
+      "label": "Link override"
+    },
+    {
+      "type": "header",
+      "content": "Tile 2"
+    },
+    {
+      "type": "image_picker",
+      "id": "tile_image_2",
+      "label": "Image"
+    },
+    {
+      "type": "url",
+      "id": "tile_link_2",
+      "label": "Link override"
+    },
+    {
+      "type": "header",
+      "content": "Tile 3"
+    },
+    {
+      "type": "image_picker",
+      "id": "tile_image_3",
+      "label": "Image"
+    },
+    {
+      "type": "url",
+      "id": "tile_link_3",
+      "label": "Link override"
+    },
+    {
+      "type": "header",
+      "content": "Tile 4"
+    },
+    {
+      "type": "image_picker",
+      "id": "tile_image_4",
+      "label": "Image"
+    },
+    {
+      "type": "url",
+      "id": "tile_link_4",
+      "label": "Link override"
+    },
+    {
+      "type": "header",
+      "content": "Tile 5"
+    },
+    {
+      "type": "image_picker",
+      "id": "tile_image_5",
+      "label": "Image"
+    },
+    {
+      "type": "url",
+      "id": "tile_link_5",
+      "label": "Link override"
+    },
+    {
+      "type": "header",
+      "content": "Tile 6"
+    },
+    {
+      "type": "image_picker",
+      "id": "tile_image_6",
+      "label": "Image"
+    },
+    {
+      "type": "url",
+      "id": "tile_link_6",
+      "label": "Link override"
+    },
+    {
+      "type": "header",
+      "content": "Tile 7"
+    },
+    {
+      "type": "image_picker",
+      "id": "tile_image_7",
+      "label": "Image"
+    },
+    {
+      "type": "url",
+      "id": "tile_link_7",
+      "label": "Link override"
+    },
+    {
+      "type": "header",
+      "content": "Tile 8"
+    },
+    {
+      "type": "image_picker",
+      "id": "tile_image_8",
+      "label": "Image"
+    },
+    {
+      "type": "url",
+      "id": "tile_link_8",
+      "label": "Link override"
+    },
+    {
+      "type": "header",
+      "content": "Tile 9"
+    },
+    {
+      "type": "image_picker",
+      "id": "tile_image_9",
+      "label": "Image"
+    },
+    {
+      "type": "url",
+      "id": "tile_link_9",
+      "label": "Link override"
+    },
+    {
+      "type": "header",
+      "content": "Tile 10"
+    },
+    {
+      "type": "image_picker",
+      "id": "tile_image_10",
+      "label": "Image"
+    },
+    {
+      "type": "url",
+      "id": "tile_link_10",
+      "label": "Link override"
+    },
+    {
+      "type": "header",
+      "content": "Tile 11"
+    },
+    {
+      "type": "image_picker",
+      "id": "tile_image_11",
+      "label": "Image"
+    },
+    {
+      "type": "url",
+      "id": "tile_link_11",
+      "label": "Link override"
+    },
+    {
+      "type": "header",
+      "content": "Tile 12"
+    },
+    {
+      "type": "image_picker",
+      "id": "tile_image_12",
+      "label": "Image"
+    },
+    {
+      "type": "url",
+      "id": "tile_link_12",
+      "label": "Link override"
+    },
+    {
+      "type": "header",
+      "content": "Tile 13"
+    },
+    {
+      "type": "image_picker",
+      "id": "tile_image_13",
+      "label": "Image"
+    },
+    {
+      "type": "url",
+      "id": "tile_link_13",
+      "label": "Link override"
+    },
+    {
+      "type": "header",
+      "content": "Tile 14"
+    },
+    {
+      "type": "image_picker",
+      "id": "tile_image_14",
+      "label": "Image"
+    },
+    {
+      "type": "url",
+      "id": "tile_link_14",
+      "label": "Link override"
+    },
+    {
+      "type": "header",
+      "content": "Tile 15"
+    },
+    {
+      "type": "image_picker",
+      "id": "tile_image_15",
+      "label": "Image"
+    },
+    {
+      "type": "url",
+      "id": "tile_link_15",
+      "label": "Link override"
+    },
+    {
+      "type": "header",
+      "content": "Tile 16"
+    },
+    {
+      "type": "image_picker",
+      "id": "tile_image_16",
+      "label": "Image"
+    },
+    {
+      "type": "url",
+      "id": "tile_link_16",
+      "label": "Link override"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Marketplace categories"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,40 @@
+<section class="newsletter-section">
+  <div class="newsletter-inner">
+    <div class="section-tag" style="color:#ff8fab;justify-content:center;">Stay in the Loop</div>
+    <h2 class="section-title">GET USA DEALS FIRST</h2>
+    <p>{{ section.settings.description | escape }}</p>
+    {% assign form_id = 'MarketplaceNewsletter-' | append: section.id %}
+    {% form 'customer', id: form_id %}
+      <input type="hidden" name="contact[tags]" value="newsletter">
+      {% if form.posted_successfully? %}
+        <p role="status">Thanks for subscribing.</p>
+      {% else %}
+        {{ form.errors | default_errors }}
+        <div class="newsletter-form">
+          <input type="email" name="contact[email]" value="{{ form.email | escape }}" aria-label="Your email address" placeholder="Your email address" autocomplete="email" required>
+          <button type="submit">Subscribe ✈</button>
+        </div>
+      {% endif %}
+    {% endform %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Marketplace newsletter",
+  "class": "marketplace-content",
+  "settings": [
+    {
+      "type": "text",
+      "id": "description",
+      "label": "Description",
+      "default": "Subscribe for exclusive access to flash deals and new arrivals."
+    }
+  ],
+  "presets": [
+    {
+      "name": "Marketplace newsletter"
+    }
+  ]
+}
+{% endschema %}

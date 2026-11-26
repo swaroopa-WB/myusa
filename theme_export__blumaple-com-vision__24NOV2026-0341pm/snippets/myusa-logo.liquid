@@ -1,0 +1,8 @@
+{% if logo != blank %}
+  {{ logo | image_url: width: 360 | image_tag: class: 'marketplace-logo-img', alt: shop.name, widths: '120, 240, 360', sizes: '120px' }}
+{% else %}
+  <span class="marketplace-logo-wordmark" aria-label="My USA Marketplace">
+    <span>MY<span class="marketplace-logo-wordmark-accent">U</span>SA</span>
+    <small>MARKETPLACE</small>
+  </span>
+{% endif %}

@@ -1,0 +1,40 @@
+<section class="marketplace-featured" id="marketplace-trending">
+  <div class="container">
+    <div class="marketplace-featured-heading">
+      <h2 class="section-title">TRENDING FROM THE USA</h2>
+      <p class="section-sub">Explore popular picks from the USA, delivered to India.</p>
+    </div>
+    <div class="products-grid">
+      {% assign trending_collection = collections['trending'] | default: section.settings.collection | default: collections.all %}
+      {% for item in trending_collection.products limit: 6 %}
+        {% render 'myusa-product-card', item: item %}
+      {% else %}
+        <p>Products will appear here when they’re available.</p>
+      {% endfor %}
+    </div>
+    <div style="text-align:center;margin-top:40px;">
+      <a class="btn-hero-outline" style="background:var(--blue);color:white;border-color:var(--blue);display:inline-flex;" href="{{ routes.all_products_collection_url }}?sort_by=best-selling&amp;view=trending">
+        Explore Trending →
+      </a>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Marketplace products",
+  "class": "marketplace-content",
+  "settings": [
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Featured collection"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Marketplace products"
+    }
+  ]
+}
+{% endschema %}

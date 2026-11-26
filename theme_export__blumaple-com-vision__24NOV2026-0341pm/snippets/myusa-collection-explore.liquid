@@ -1,0 +1,11 @@
+{%- assign deals_collection = collections['deals'] | default: collections['sale'] -%}
+{%- assign explore_url = explore_url | default: collection.url | default: routes.all_products_collection_url -%}
+{%- assign explore_separator = '?' -%}
+{%- if explore_url contains '?' -%}{%- assign explore_separator = '&amp;' -%}{%- endif -%}
+<nav class="marketplace-collection-explore" aria-label="Explore our collections">
+  <span>Explore our collections</span>
+  <a href="{{ explore_url | escape }}{{ explore_separator }}sort_by=best-selling" aria-label="Show trending products in this collection">Trending</a>
+  <a href="{{ explore_url | escape }}{{ explore_separator }}sort_by=best-selling">Best Sellers</a>
+  <a href="{{ explore_url | escape }}{{ explore_separator }}sort_by=created-descending">New Arrivals</a>
+  <a href="{% if deals_collection != blank %}{{ deals_collection.url | escape }}{% else %}{{ explore_url | escape }}{{ explore_separator }}sort_by=price-ascending{% endif %}">Deals</a>
+</nav>

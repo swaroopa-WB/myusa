@@ -1,0 +1,32 @@
+{%- liquid
+  assign brands = 'ASUS|Audio-Technica|Beats|Bose|Braun|Casio|Corsair|Crucial|Edifier|Fitbit|Fossil|Fujifilm|Garmin|GL.iNet|Google|HP|Insta360|JBL|Logitech|Samsung|Sony' | split: '|'
+  assign price_limits = '2500,5000,10000,25000' | split: ','
+-%}
+{%- capture catalog_url -%}{%- render 'myusa-catalog-url' -%}{%- endcapture -%}
+<aside class="marketplace-catalog-filters" aria-label="Filter products">
+  <h2>Filters</h2>
+  <details open>
+    <summary>Brand</summary>
+    <ul class="marketplace-filter-options" role="list">
+      {%- for brand in brands -%}
+        <li><a href="{{ catalog_url | escape }}&amp;filter.p.m.custom.brand_name={{ brand | url_encode }}">{{ brand | escape }}</a></li>
+      {%- endfor -%}
+    </ul>
+  </details>
+  <details open>
+    <summary>Price</summary>
+    <ul class="marketplace-filter-options" role="list">
+      {%- for price in price_limits -%}
+        <li><a href="{{ catalog_url | escape }}&amp;filter.v.price.lte={{ price }}">Under {{ price | times: 100 | money_without_trailing_zeros }}</a></li>
+      {%- endfor -%}
+    </ul>
+  </details>
+  <details>
+    <summary>Ships from</summary>
+    <ul class="marketplace-filter-options" role="list">
+      <li><a href="{{ catalog_url | escape }}&amp;filter.p.vendor=INDIA+Warehouse">India Store</a></li>
+      <li><a href="{{ catalog_url | escape }}&amp;filter.p.vendor=USA+Warehouse">US Store</a></li>
+    </ul>
+  </details>
+  <a class="marketplace-all-filters" href="{{ catalog_url | escape }}">View all filters →</a>
+</aside>
