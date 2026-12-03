@@ -939,6 +939,18 @@ class ProductRecommendations extends HTMLElement {
         html.innerHTML = text;
         const recommendations = html.querySelector('product-recommendations');
 
+        if (this.dataset.relatedLimit) {
+          const grid = this.querySelector('.products-grid');
+          const recommended = [...(recommendations?.querySelectorAll('[data-related-id]') || [])];
+          const cards = new Map();
+          for (const card of [...recommended, ...grid.children]) {
+            if (!cards.has(card.dataset.relatedId)) cards.set(card.dataset.relatedId, card);
+          }
+          grid.replaceChildren(...[...cards.values()].slice(0, Number(this.dataset.relatedLimit)));
+          this.classList.toggle('product-recommendations--loaded', grid.children.length > 0);
+          return;
+        }
+
         if (recommendations && recommendations.innerHTML.trim().length) {
           this.innerHTML = recommendations.innerHTML;
         }

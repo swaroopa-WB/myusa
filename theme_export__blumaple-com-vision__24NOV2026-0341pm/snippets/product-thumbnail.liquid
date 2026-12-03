@@ -1,4 +1,8 @@
 {%- liquid
+  assign thumbnail_tag = 'div'
+  if marketplace_gallery
+    assign thumbnail_tag = 'button'
+  endif
   assign image_set = false
   assign image_set_group = ''
   if media.alt contains '#'
@@ -38,7 +42,8 @@
 		assign sizes = '160x95'
 	endif
 -%}
-<div
+<{{ thumbnail_tag }}
+  {% if marketplace_gallery %}type="button" aria-label="{{ media.alt | split: '#' | first | default: 'View product media' | escape }}"{% endif %}
   id="Thumb-{{ section.id }}-{{ media.id }}"
   class="product-thumbnail{% if is_active %} is-active{% endif %}{% if variant_images contains media.src %} product-images__slide-item--variant{% endif %}{% if is_selected %} is-initial-selected{% endif %}"
   {% if image_set %}
@@ -57,4 +62,4 @@
   </div>
   {%- endif -%}
   {%- render 'responsive-image', image: media.preview_image, sizes: sizes -%}
-</div>
+</{{ thumbnail_tag }}>

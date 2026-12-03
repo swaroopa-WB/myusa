@@ -1,0 +1,96 @@
+<section class="myusa-pdp-review-preview" aria-labelledby="myusa-router-review-samples">
+  <header>
+    <h3 id="myusa-router-review-samples">Sample reviews</h3>
+    <p>Design preview with fictional feedback. These examples are separate from the product’s customer ratings.</p>
+  </header>
+
+  <div class="myusa-pdp-review-summary">
+    <div class="myusa-pdp-review-overall">
+      <h4>Sample rating</h4>
+      <p class="myusa-pdp-review-score">4.0 <span>out of 5</span></p>
+      <p class="myusa-pdp-review-count">3 fictional reviews</p>
+    </div>
+    <ul class="myusa-pdp-review-breakdown" aria-label="Sample rating breakdown">
+      {% assign sample_levels = '5,4,3,2,1' | split: ',' %}
+      {% for level in sample_levels %}
+        {% assign count = 0 %}
+        {% if forloop.index <= 3 %}{% assign count = 1 %}{% endif %}
+        <li>
+          <span>{{ level }} {% if level == '1' %}star{% else %}stars{% endif %}</span>
+          <span class="myusa-pdp-review-bar" aria-hidden="true"><span style="width: {% if count == 1 %}33.33%{% else %}0%{% endif %}"></span></span>
+          <span>{{ count }}</span>
+        </li>
+      {% endfor %}
+    </ul>
+  </div>
+
+  <div class="myusa-pdp-review-notes">
+    <div><h4>What stands out</h4><p>Compact enough for a travel bag and useful for keeping a laptop and phone on the same network.</p></div>
+    <div><h4>Worth knowing</h4><p>Hotel sign-in screens and first-time VPN setup can take a little extra work.</p></div>
+  </div>
+
+  <div class="myusa-pdp-review-write">
+    <div>
+      <h4>Review this product</h4>
+      <p>Share what worked for you and what other shoppers should know.</p>
+    </div>
+    <details class="myusa-pdp-review-form">
+      <summary>Write a review</summary>
+      <div class="myusa-pdp-review-fields">
+        <fieldset>
+          <legend>Choose a star rating</legend>
+          <div class="myusa-pdp-rating-picker">
+            {% for star in (1..5) %}
+              <label>
+                <input type="radio" name="rating" value="{{ star }}" aria-label="{{ star }} {% if star == 1 %}star{% else %}stars{% endif %}">
+                <span aria-hidden="true">★</span>
+              </label>
+            {% endfor %}
+          </div>
+        </fieldset>
+        <label>Review title <input name="title" type="text" maxlength="100" placeholder="Sum up your experience"></label>
+        <label>Your review <textarea name="body" rows="3" maxlength="2000" placeholder="What worked well? What could be better?"></textarea></label>
+        <div class="myusa-pdp-review-form-actions">
+          <button type="button">Submit</button>
+          <p>Form preview only</p>
+        </div>
+      </div>
+    </details>
+  </div>
+
+  <div class="myusa-pdp-sample-cards">
+    <article>
+      <header>
+        <div class="myusa-pdp-review-profile">
+          <span class="myusa-pdp-review-avatar" aria-hidden="true">MR</span>
+          <div><strong>Maya R.</strong><p>Fictional reviewer</p></div>
+        </div>
+        <span role="img" aria-label="5 out of 5 stars">★★★★★</span>
+      </header>
+      <h4>Glad I packed it</h4>
+      <p>Took this on a three-night work trip. It fits in the little zip pocket of my laptop bag. Once I got it on the hotel Wi-Fi, my phone and laptop could both use the same network. I’d pack it again.</p>
+    </article>
+    <article>
+      <header>
+        <div class="myusa-pdp-review-profile">
+          <span class="myusa-pdp-review-avatar" aria-hidden="true">AK</span>
+          <div><strong>Arjun K.</strong><p>Fictional reviewer</p></div>
+        </div>
+        <span role="img" aria-label="4 out of 5 stars">★★★★☆</span>
+      </header>
+      <h4>Works well once you get it set up</h4>
+      <p>I bought it mainly for WireGuard. Importing my profile was easy, but I missed a setting and spent half an hour wondering why nothing loaded. It’s been easy to use since. I’d set it up at home before taking it on a trip.</p>
+    </article>
+    <article>
+      <header>
+        <div class="myusa-pdp-review-profile">
+          <span class="myusa-pdp-review-avatar" aria-hidden="true">NP</span>
+          <div><strong>Nina P.</strong><p>Fictional reviewer</p></div>
+        </div>
+        <span role="img" aria-label="3 out of 5 stars">★★★☆☆</span>
+      </header>
+      <h4>The hotel login was a bit fiddly</h4>
+      <p>The hotel login page wouldn’t come up on my laptop. I got it to open on my phone eventually, and then everything connected. Handy once it’s going, but I was hoping it would be quicker after a long travel day.</p>
+    </article>
+  </div>
+</section>

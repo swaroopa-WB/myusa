@@ -103,14 +103,14 @@
 									endif
 								endfor
 							-%}
-							<button class="custom-select--button"><span class="custom-select--text">{{ sort_by_name }}</span> <span class="custom-select--arrow">{%- render 'svg-icons' with 'thb-select' -%}</span></button>
+							<button class="custom-select--button"><span class="custom-select--text">{% if sort_by == 'relevance' %}Sort by{% else %}{{ sort_by_name | escape }}{% endif %}</span> <span class="custom-select--arrow">{%- render 'svg-icons' with 'thb-select' -%}</span></button>
 							<div class="custom-select--list">
 								<scroll-shadow>
 									<ul>
 										{%- for option in results.sort_options -%}
 											<li class="custom-select--item" tabindex="-1">
 												<button class="{% if option.value == sort_by %}custom-select--item-active{% endif %}" {% if option.value == sort_by %} aria-current="true"{% endif %} data-value="{{ option.value | escape }}">
-													{{ option.name | escape }}
+													{% if option.value == 'relevance' %}Sort by{% else %}{{ option.name | escape }}{% endif %}
 												</button>
 											</li>
 										{%- endfor -%}

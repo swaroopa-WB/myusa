@@ -24,6 +24,8 @@
 					{% endif %}
 					<div class="facets__wrapper">
 						{%- for filter in results.filters -%}
+						{%- assign facet_label = filter.label | strip | downcase -%}
+						{%- if facet_label == 'shipping' -%}{%- continue -%}{%- endif -%}
 							{% case filter.type %}
 								{% when 'boolean' or 'list' %}
 								{%- liquid

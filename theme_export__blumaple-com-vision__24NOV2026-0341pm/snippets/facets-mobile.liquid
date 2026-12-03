@@ -59,6 +59,8 @@
 						<input type="hidden" name="q" value="{{ results.current_vendor }}{{ results.current_type }}">
 					{% endif %}
 					{%- for filter in results.filters -%}
+					{%- assign facet_label = filter.label | strip | downcase -%}
+					{%- if facet_label == 'shipping' -%}{%- continue -%}{%- endif -%}
 						{% case filter.type %}
 							{% when 'boolean' or 'list' %}
 							{%- liquid
@@ -286,7 +288,7 @@
 								{%- assign sort_by = results.sort_by | default: results.default_sort_by -%}
 								<select name="sort_by" class="facet-filters__sort select__select caption-large" id="SortByMobile" aria-describedby="a11y-refresh-page-message">
 									{%- for option in results.sort_options -%}
-										<option value="{{ option.value | escape }}"{% if option.value == sort_by %} selected="selected"{% endif %}>{{ option.name | escape }}</option>
+										<option value="{{ option.value | escape }}"{% if option.value == sort_by %} selected="selected"{% endif %}>{% if option.value == 'relevance' %}Sort by{% else %}{{ option.name | escape }}{% endif %}</option>
 									{%- endfor -%}
 								</select>
 								<div class="select-arrow" style="transform: rotateX(180deg);">{%- render 'svg-icons' with 'thb-collapsible-arrow' -%}</div>

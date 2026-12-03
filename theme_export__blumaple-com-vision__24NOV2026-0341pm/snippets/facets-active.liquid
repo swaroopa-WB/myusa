@@ -1,5 +1,7 @@
 <facet-remove class="active-facets">
 	{%- for filter in results.filters -%}
+	{%- assign facet_label = filter.label | strip | downcase -%}
+	{%- if facet_label == 'shipping' -%}{%- continue -%}{%- endif -%}
 		{%- for value in filter.active_values -%}
 			{% assign slug = filter.label | downcase | escape %}
 			{%- liquid

@@ -1,0 +1,10 @@
+{% layout none %}
+{% if search.performed %}
+  <ul class="products">
+    {% for item in search.results %}
+      {% if item.object_type == 'product' %}
+        <li data-product-handle="{{ item.handle }}">{% render 'myusa-product-card', item: item %}</li>
+      {% endif %}
+    {% endfor %}
+  </ul>
+{% endif %}

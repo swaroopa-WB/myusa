@@ -1,0 +1,250 @@
+{%- liquid
+  assign variant = product.selected_or_first_available_variant
+  assign facts = product.metafields.custom
+  assign brand = facts.brand.value | default: product.metafields.shopify.brand.value.label
+  assign vendor_key = product.vendor | strip | downcase
+  unless brand != blank or vendor_key == 'india warehouse' or vendor_key == 'india store' or vendor_key == 'usa warehouse' or vendor_key == 'us warehouse' or vendor_key == 'us store' or vendor_key == 'usa store'
+    assign brand = product.vendor
+  endunless
+  if brand == blank and theme.role == 'development' and product.id == 14681596035442
+    assign brand = 'GL.iNet'
+  endif
+  assign category = product.category.name | default: product.type
+  assign rating = product.metafields.reviews.rating.value
+  assign review_count = product.metafields.reviews.rating_count.value
+  assign origin = facts.shipping_origin.value
+  assign fulfillment_method = facts.fulfillment_method.value | strip | downcase
+  assign support_url = section.settings.marketplace_support_url | default: pages.contact.url
+  assign specifications = facts.specifications
+  assign specification_blocks = section.blocks | where: 'type', 'specifications_tab'
+  assign app_blocks = section.blocks | where: 'type', '@app'
+  assign buy_blocks = section.blocks | where: 'type', 'buy_buttons'
+  assign quantity_blocks = section.blocks | where: 'type', 'quantity'
+  assign product_form_id = 'product-form-' | append: section.id
+  assign stock_text = 'Sold out'
+  if variant.available
+    assign stock_text = 'In stock'
+    if product.template_suffix == 'pre-order' or product.metafields.theme.preorder.value
+      assign stock_text = 'Available for pre-order'
+    endif
+  endif
+  assign compare_price = variant.compare_at_price
+  assign selection_blocks = 'label,variant_picker,siblings'
+  assign purchase_blocks = 'buy_buttons,quantity,inventory_level,shipping_estimator,custom_option,coupon_code'
+  assign extra_blocks = 'custom_liquid,collapsible_tab,side_panel,product_link,payment_security,fit_guide,icon_list,pros_cons,image,scrolling_text,complementary'
+-%}
+
+<div class="myusa-pdp-info">
+  <div class="myusa-pdp-heading">
+    {% if brand != blank %}<p class="myusa-pdp-brand">{{ brand | escape }}</p>{% endif %}
+    <h1>{{ product.title | escape }}</h1>
+    {% if rating != blank or review_count > 0 %}
+      <p class="myusa-pdp-rating">
+        {% if rating != blank %}<span aria-hidden="true">★</span> <strong>{{ rating.rating | round: 2 }} / {{ rating.scale_max | round: 1 }}</strong>{% endif %}
+        {% if review_count > 0 %}<span>{{ review_count }} {% if review_count == 1 %}review{% else %}reviews{% endif %}</span>{% endif %}
+      </p>
+    {% endif %}
+    <p class="myusa-pdp-muted">Product ID <strong>{{ product.id }}</strong></p>
+  </div>
+
+  <div class="myusa-pdp-options">
+    {% render 'product-information', product: product, section: section, update_url: true, hide_variants: hide_variants, marketplace_blocks: selection_blocks %}
+  </div>
+
+  <section class="myusa-pdp-details" aria-label="Product details">
+    {%- capture feature_bullets -%}
+      {%- if facts.key_points.type == 'list.single_line_text_field' and facts.key_points.value != blank -%}
+        {%- for point in facts.key_points.value -%}
+          {%- if point != blank -%}<li>{{ point | escape }}</li>{%- endif -%}
+        {%- endfor -%}
+      {%- elsif product.description contains '<ul' and product.description contains '</ul>' -%}
+        {%- assign description_list = product.description | split: '</ul>' | first | split: '<ul' | last | split: '<li' -%}
+        {%- for item in description_list offset: 1 limit: 5 -%}
+          {%- assign point = item | prepend: '<li' | strip_html | strip -%}
+          {%- if point != blank -%}<li>{{ point | escape_once }}</li>{%- endif -%}
+        {%- endfor -%}
+      {%- else -%}
+        {%- assign introduction = product.description | split: '</p>' | first | strip_html | strip -%}
+        {%- assign sentences = introduction | split: '. ' -%}
+        {%- assign feature_offset = 0 -%}
+        {%- if sentences.size > 3 -%}{%- assign feature_offset = 1 -%}{%- endif -%}
+        {%- for sentence in sentences offset: feature_offset limit: 3 -%}
+          {%- assign point = sentence | strip -%}
+          {%- if point.size >= 25 and point.size <= 240 -%}
+            <li>{{ point | escape_once }}{% assign last_character = point | slice: -1, 1 %}{% unless last_character == '.' or last_character == '!' or last_character == '?' %}.{% endunless %}</li>
+          {%- endif -%}
+        {%- endfor -%}
+      {%- endif -%}
+    {%- endcapture -%}
+    {% if feature_bullets != blank %}
+      <details class="myusa-pdp-key-points" open>
+        <summary>Product details</summary>
+        <ul>{{ feature_bullets }}</ul>
+      </details>
+    {% endif %}
+    {% unless product.gift_card? %}
+      <section class="myusa-pdp-before">
+        <h2>Before you order</h2>
+        <p>Check compatibility, power requirements and included accessories in the product information where relevant.{% if variant.requires_shipping %} Review any import charges shown for your order.{% endif %}</p>
+      </section>
+    {% endunless %}
+    {% if fulfillment_method == 'us warehouse' or facts.international_shipping.value == true or support_url != blank %}
+      <ul class="myusa-pdp-services">
+        {% if variant.requires_shipping and fulfillment_method == 'us warehouse' %}<li><strong>US Warehouse</strong><span>Ships from a US warehouse</span></li>{% endif %}
+        {% if variant.requires_shipping and facts.international_shipping.value == true %}<li><strong>International Shipping</strong><span>Available for this listing</span></li>{% endif %}
+        {% if support_url != blank %}<li><strong>Order Assistance</strong><a href="{{ support_url | escape }}">Contact MyUSA</a></li>{% endif %}
+      </ul>
+    {% endif %}
+  </section>
+</div>
+
+<aside class="myusa-pdp-purchase" aria-label="Purchase options">
+  {% render 'myusa-product-actions', product: product %}
+  <div class="myusa-pdp-offer">
+    <div class="myusa-pdp-offer-head">
+      <div id="price-{{ section.id }}" class="myusa-pdp-price" aria-live="polite">
+        <strong>{{ variant.price | money_with_currency }}</strong>
+        {% if compare_price > variant.price %}
+          {% assign discount = compare_price | minus: variant.price | times: 100.0 | divided_by: compare_price | round %}
+          <p><s>{{ compare_price | money }}</s> <span>{{ discount }}% off</span></p>
+        {% endif %}
+        {% if variant.unit_price_measurement %}
+          <small>{{ variant.unit_price | money }} / {{ variant.unit_price_measurement.reference_value }} {{ variant.unit_price_measurement.reference_unit }}</small>
+        {% endif %}
+      </div>
+      {% if section.settings.show_taxes_included and cart.taxes_included %}
+        <p class="myusa-pdp-muted">{{ 'products.product.include_taxes' | t }}</p>
+      {% endif %}
+      <p id="marketplace-stock-{{ section.id }}" class="myusa-pdp-stock" aria-live="polite">
+        <span class="{% if variant.available %}is-available{% endif %}">{{ stock_text }}</span>
+      </p>
+      {% if variant.requires_shipping %}
+        {% if facts.delivery_information.value != blank %}
+          <p>{{ facts.delivery_information.value | escape | newline_to_br }}</p>
+        {% elsif stock_text == 'In stock' %}
+          {% liquid
+            assign today = 'now' | date: '%s' | plus: 0
+            assign earliest_delivery = today | plus: 864000 | date: '%b %-d'
+            assign latest_delivery = today | plus: 1036800 | date: '%b %-d'
+          %}
+          <p class="myusa-pdp-delivery">
+            Delivery{% if localization.country.name != blank %} to {{ localization.country.name | escape }}{% endif %}
+            <span aria-hidden="true">·</span> <strong>{{ earliest_delivery }} - {{ latest_delivery }}</strong>
+          </p>
+        {% endif %}
+        {% if origin != blank %}<p class="myusa-pdp-delivery-origin">Ships from {{ origin | escape }}</p>{% endif %}
+      {% endif %}
+    </div>
+
+    <div class="myusa-pdp-offer-body">
+      <div id="ProductInfo-{{ section.id }}" class="product-information myusa-pdp-form">
+        {% if quantity_blocks == empty %}
+          {% render 'myusa-product-quantity', product: product, section: section, product_form_id: product_form_id %}
+        {% endif %}
+        {% render 'product-information', product: product, section: section, pickup: true, hide_variants: hide_variants, marketplace_blocks: purchase_blocks, marketplace_purchase: true %}
+        {% if buy_blocks == empty %}
+          {% render 'product-add-to-cart', product: product, section: section, product_form_id: product_form_id, pickup: true, marketplace_purchase: true %}
+        {% endif %}
+      </div>
+
+      {% capture order_facts %}
+        {% if variant.requires_shipping and origin != blank %}<div><dt>Shipping origin</dt><dd>{{ origin | escape }}</dd></div>{% endif %}
+        {% if variant.requires_shipping %}
+          {% if facts.shipping_charges.value != blank %}
+            <div><dt>Shipping charges</dt><dd>{{ facts.shipping_charges.value | escape }}</dd></div>
+          {% elsif shop.shipping_policy.body != blank %}
+            <div><dt>Shipping charges</dt><dd><a href="{{ shop.shipping_policy.url }}">Shipping policy</a></dd></div>
+          {% endif %}
+          {% if facts.import_charges.value != blank %}<div><dt>Import charges</dt><dd>{{ facts.import_charges.value | escape }}</dd></div>{% endif %}
+        {% endif %}
+        {% if shop.refund_policy.body != blank %}<div><dt>Returns</dt><dd><a href="{{ shop.refund_policy.url }}">Refund policy</a></dd></div>{% endif %}
+        {% if facts.warranty.value != blank %}<div><dt>Warranty</dt><dd>{{ facts.warranty.value | escape }}</dd></div>{% endif %}
+      {% endcapture %}
+      {% if order_facts != blank %}<dl class="myusa-pdp-facts myusa-pdp-order-facts">{{ order_facts }}</dl>{% endif %}
+      {% if support_url != blank %}
+        <div class="myusa-pdp-order-help">
+          <span class="myusa-pdp-order-help-icon" aria-hidden="true">✓</span>
+          <p><strong>Order support</strong> If there’s a problem with your order, <a href="{{ support_url | escape }}">contact MyUSA</a>.</p>
+        </div>
+      {% endif %}
+
+      {% if variant.requires_shipping and section.settings.marketplace_shipping_carriers != blank %}
+        {% assign carriers = section.settings.marketplace_shipping_carriers | split: ',' %}
+        <section class="myusa-pdp-carriers">
+          <h2>Shipping partners</h2>
+          <ul>
+            {% for carrier in carriers %}
+              {% assign carrier_name = carrier | strip %}
+              {% if carrier_name != blank %}<li class="myusa-pdp-carrier--{{ carrier_name | handleize }}">{{ carrier_name | escape }}</li>{% endif %}
+            {% endfor %}
+          </ul>
+          <p>Carrier options vary by destination.</p>
+        </section>
+      {% endif %}
+
+      {% if shop.enabled_payment_types != empty %}
+        <div class="myusa-pdp-payment-methods">
+          <p class="myusa-pdp-payment-label">Secure transaction</p>
+          <ul class="myusa-pdp-payments" aria-label="Accepted payment methods">
+            {% for method in shop.enabled_payment_types %}
+              <li>{{ method | payment_type_svg_tag }}</li>
+            {% endfor %}
+          </ul>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</aside>
+
+<div class="myusa-pdp-sections">
+  <div id="marketplace-bundle-{{ section.id }}">{% render 'myusa-product-bundle', product: product %}</div>
+  <nav class="myusa-pdp-section-nav" aria-label="Product information sections">
+    <a href="#pdp-description-{{ section.id }}">Description</a>
+    <a href="#pdp-specifications-{{ section.id }}">Specifications</a>
+    <a href="#pdp-reviews-{{ section.id }}">Reviews</a>
+    <a href="#pdp-faqs-{{ section.id }}">FAQs</a>
+  </nav>
+  <section id="pdp-description-{{ section.id }}" class="rte" aria-labelledby="pdp-description-heading-{{ section.id }}">
+    <h2 id="pdp-description-heading-{{ section.id }}">Description</h2>
+    {% if product.description != blank %}{{ product.description }}{% else %}<p>No description has been provided.</p>{% endif %}
+    {% render 'product-information', product: product, section: section, first_image: first_image, marketplace_blocks: extra_blocks %}
+  </section>
+  <section id="pdp-specifications-{{ section.id }}" class="rte" aria-labelledby="pdp-specifications-heading-{{ section.id }}">
+    <h2 id="pdp-specifications-heading-{{ section.id }}">Specifications</h2>
+    {% capture specification_content %}
+      {% if specifications.value != blank %}
+        {% case specifications.type %}
+          {% when 'json' %}
+            <dl class="myusa-pdp-facts">
+              {% for spec in specifications.value %}
+                {% if spec.last != blank %}<div><dt>{{ spec.first | escape }}</dt><dd>{{ spec.last | escape }}</dd></div>{% endif %}
+              {% endfor %}
+            </dl>
+          {% when 'rich_text_field', 'multi_line_text_field', 'single_line_text_field' %}
+            {{ specifications | metafield_tag }}
+        {% endcase %}
+      {% endif %}
+      {% for block in specification_blocks %}
+        {% render 'product-specification-table', block: block, product: product, hide_missing: true %}
+      {% endfor %}
+    {% endcapture %}
+    {% if specification_content != blank %}
+      {{ specification_content }}
+    {% elsif theme.role == 'development' and product.id == 14681596035442 %}
+      {% render 'myusa-router-specification-samples' %}
+    {% else %}
+      <p>No structured specifications have been provided for this listing.</p>
+    {% endif %}
+  </section>
+  <section id="pdp-reviews-{{ section.id }}" class="rte" aria-labelledby="pdp-reviews-heading-{{ section.id }}">
+    <h2 id="pdp-reviews-heading-{{ section.id }}">Reviews</h2>
+    {% render 'myusa-product-reviews', facts: facts, rating: rating, review_count: review_count, app_blocks: app_blocks %}
+    {% if theme.role == 'development' and product.id == 14681596035442 %}
+      {% render 'myusa-router-review-samples' %}
+    {% endif %}
+  </section>
+  <section id="pdp-faqs-{{ section.id }}" class="rte myusa-pdp-faq" aria-labelledby="pdp-faqs-heading-{{ section.id }}">
+    <h2 id="pdp-faqs-heading-{{ section.id }}">Frequently asked questions</h2>
+    <div class="myusa-pdp-faq-entries">{{ section.settings.marketplace_faqs }}</div>
+  </section>
+</div>

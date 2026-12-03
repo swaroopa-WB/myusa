@@ -17,7 +17,7 @@
 				assign product_template = 'pre-order'
 			endif
     -%}
-  <product-form class="product-form" data-section="{{ section.id }}" data-hide-errors="{{ gift_card_recipient_feature_active }}" template="{{ product_template | escape }}">
+  <product-form class="product-form" data-section="{{ section.id }}" data-hide-errors="{{ gift_card_recipient_feature_active }}" template="{{ product_template | escape }}"{% if marketplace_purchase %} data-marketplace-purchase{% endif %}>
 		<div class="product-form__error-message-wrapper form-notification error" role="alert" hidden>
       {% render 'svg-icons' with 'thb-error' %}
       <span class="product-form__error-message"></span>
@@ -38,6 +38,8 @@
 								else
 									if product_template == 'pre-order'
 										assign button_content = 'products.product.pre_order' | t
+									elsif marketplace_purchase
+										assign button_content = 'Add to Bag'
 									else
 										assign button_content = 'products.product.add_to_cart' | t
 									endif

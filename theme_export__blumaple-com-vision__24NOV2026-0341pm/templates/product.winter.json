@@ -87,11 +87,11 @@
         "4fd23485-293f-46a0-8a4c-34d0e25ea41b"
       ],
       "settings": {
-        "enable_sticky_add_to_cart": true,
+        "enable_sticky_add_to_cart": false,
         "show_taxes_included": true,
         "thumbnail_position": "left",
         "media_aspect_ratio": "adapt",
-        "display_captions": true,
+        "display_captions": false,
         "hide_variants": false,
         "lightbox": true,
         "enable_video_looping": false
@@ -539,6 +539,7 @@
     },
     "16625458859c68803a": {
       "type": "apps",
+      "disabled": true,
       "settings": {}
     },
     "1662552569cce2536d": {
@@ -550,16 +551,30 @@
         "border_separator_full": false
       }
     },
+    "recently-viewed": {
+      "type": "recently-viewed-products",
+      "settings": {
+        "heading": "Recently viewed",
+        "description": "",
+        "mobile_swipe": true
+      }
+    },
     "product-recommendations": {
       "type": "product-recommendations",
       "settings": {
         "heading": "You may also like",
-        "description": "<p>Combine your style with these products<\/p>",
+        "description": "",
         "mobile_swipe": true,
-        "product_limit": 4,
+        "product_limit": 10,
         "columns_desktop": 4,
         "disable_top_spacing": true,
         "disable_bottom_spacing": false
+      }
+    },
+    "newsletter": {
+      "type": "myusa-newsletter",
+      "settings": {
+        "description": "Get offers, new arrivals, and more"
       }
     }
   },
@@ -579,6 +594,8 @@
     "2c1df25b-3c9b-4858-a475-5d202e337a39",
     "16625458859c68803a",
     "1662552569cce2536d",
-    "product-recommendations"
+    "product-recommendations",
+    "recently-viewed",
+    "newsletter"
   ]
 }

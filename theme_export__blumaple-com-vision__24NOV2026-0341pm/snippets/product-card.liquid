@@ -69,14 +69,13 @@
     </a>
   </figure>
 	<div class="product-card-info">
-    {%- assign marketplace_source = blank -%}
-    {%- unless compare_table -%}
-      {%- capture marketplace_source -%}{% render 'myusa-product-source', product: product_card_product %}{%- endcapture -%}
-      {%- assign marketplace_source = marketplace_source | strip -%}
-    {%- endunless -%}
-		{%- if settings.show_products_vendor and marketplace_source == blank -%}
-		<div class="product-card-vendor"><a href="{{ product_card_product.vendor | url_for_vendor }}" title="{{ product_card_product.vendor | escape }}">{{ product_card_product.vendor }}</a></div>
-		{%- endif -%}
+    {%- assign vendor_key = product_card_product.vendor | strip | downcase -%}
+    {%- assign store_vendor_labels = 'usa warehouse,us warehouse,us store,usa store,india warehouse,india store' | split: ',' -%}
+    {%- if settings.show_products_vendor and product_card_product.vendor != blank -%}
+      {%- unless store_vendor_labels contains vendor_key -%}
+        <div class="product-card-vendor"><a href="{{ product_card_product.vendor | url_for_vendor }}" title="{{ product_card_product.vendor | escape }}">{{ product_card_product.vendor }}</a></div>
+      {%- endunless -%}
+    {%- endif -%}
 		{%- liquid
 			if product_price_position == 'before-product-title'
 				render 'product-price', product: product_card_product
@@ -88,7 +87,7 @@
 				render 'product-price', product: product_card_product
 			endif
 		-%}
-		{{ marketplace_source }}
+		{%- unless compare_table -%}{% render 'myusa-product-source', product: product_card_product %}{%- endunless -%}
 		{%- unless compare_table -%}
 		{% render 'product-card-swatch', product: product_card_product, sizes: sizes %}
 		{%- endunless -%}

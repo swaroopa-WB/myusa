@@ -59,11 +59,9 @@
           data-h="{{ media.height }}"
           data-w="{{ media.width }}"
           target="_blank"
-          tabindex="-1"
-          title="Zoom"
-          {% if alt != blank and display_captions %}
-          title="{{ alt | escape }}"
-          {% endif %}
+          {% unless marketplace_gallery %}tabindex="-1"{% endunless %}
+          aria-label="Zoom product image"
+          {% if alt != blank and display_captions %}title="{{ alt | escape }}"{% endif %}
           data-index="{{ image_index }}"
         >{% render 'svg-icons' with 'zoom' %}</a>
         {%- endif -%}

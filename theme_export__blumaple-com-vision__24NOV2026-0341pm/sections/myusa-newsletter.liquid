@@ -1,8 +1,17 @@
-<section class="newsletter-section">
-  <div class="newsletter-inner">
-    <div class="section-tag" style="color:#ff8fab;justify-content:center;">Stay in the Loop</div>
-    <h2 class="section-title">GET USA DEALS FIRST</h2>
-    <p>{{ section.settings.description | escape }}</p>
+{% assign compact = false %}
+{% if request.page_type == 'product' %}{% assign compact = true %}{% endif %}
+<section class="{% if compact %}myusa-newsletter-band{% else %}newsletter-section{% endif %}" aria-labelledby="newsletter-heading-{{ section.id }}">
+  <div class="{% if compact %}myusa-newsletter-band-inner{% else %}newsletter-inner{% endif %}">
+    {% if compact %}<div class="myusa-newsletter-art myusa-newsletter-art--left" aria-hidden="true"><span></span></div><div class="myusa-newsletter-art myusa-newsletter-art--right" aria-hidden="true"><span></span></div>{% endif %}
+    <div class="myusa-newsletter-copy">
+      {% if compact %}
+        <h2 id="newsletter-heading-{{ section.id }}">Stay connected</h2>
+      {% else %}
+        <div class="section-tag" style="color:#ff8fab;justify-content:center;">Stay in the Loop</div>
+        <h2 id="newsletter-heading-{{ section.id }}" class="section-title">GET USA DEALS FIRST</h2>
+      {% endif %}
+      {% unless compact %}<p>{{ section.settings.description | escape }}</p>{% endunless %}
+    </div>
     {% assign form_id = 'MarketplaceNewsletter-' | append: section.id %}
     {% form 'customer', id: form_id %}
       <input type="hidden" name="contact[tags]" value="newsletter">
@@ -11,8 +20,8 @@
       {% else %}
         {{ form.errors | default_errors }}
         <div class="newsletter-form">
-          <input type="email" name="contact[email]" value="{{ form.email | escape }}" aria-label="Your email address" placeholder="Your email address" autocomplete="email" required>
-          <button type="submit">Subscribe ✈</button>
+          <input type="email" name="contact[email]" value="{{ form.email | escape }}" aria-label="Your email address" placeholder="{% if compact %}{{ section.settings.description | escape }}{% else %}Your email address{% endif %}" autocomplete="email" required>
+          <button type="submit">Subscribe{% unless compact %} ✈{% endunless %}</button>
         </div>
       {% endif %}
     {% endform %}

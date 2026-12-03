@@ -7,41 +7,33 @@ if (!customElements.get('recently-viewed-products')) {
     constructor() {
       super();
 
-      this.url = theme.routes.search_url + '?view=recently-viewed&type=product&q=';
+      this.marketplaceCards = this.hasAttribute('data-marketplace-cards');
+      const view = this.marketplaceCards ? 'marketplace-recently-viewed' : 'recently-viewed';
+      this.url = theme.routes.search_url + `?view=${view}&type=product&q=`;
       this.container = this.querySelector('.products');
       this.currentId = this.dataset.productHandle;
       this.max = 4;
-      this.products = '';
-      if (window.localStorage) {
-        let recentIds = window.localStorage.getItem('recently-viewed');
-        if (recentIds && typeof (recentIds) !== undefined) {
-          window.recentlyViewedIds = JSON.parse(recentIds);
-        }
-      }
     }
     connectedCallback() {
       this.buildUrl();
     }
     buildUrl() {
-      let i = 0;
-      window.recentlyViewedIds.forEach((val) => {
-        // Skip current product
-        if (val === this.currentId) {
-          return;
-        }
-        // Stop at max
-        if (i >= this.max) {
-          return;
-        }
-        this.products += 'handle:' + val + ' OR ';
-        i++;
-      });
-
-      this.url = this.url + encodeURIComponent(this.products);
-
-      this.fetchProducts();
+      let viewed = window.recentlyViewedIds;
+      try {
+        const stored = JSON.parse(localStorage.getItem('recently-viewed'));
+        if (Array.isArray(stored)) viewed = stored;
+      } catch {
+        // Browsing history is optional when storage is unavailable.
+      }
+      const handles = viewed
+        .filter(handle => handle !== this.currentId)
+        .slice(0, this.max);
+      if (!handles.length) return;
+      const query = handles.map(handle => 'handle:' + handle).join(' OR ');
+      this.url += encodeURIComponent(query);
+      this.fetchProducts(handles);
     }
-    fetchProducts() {
+    fetchProducts(handles) {
       fetch(this.url)
         .then(response => response.text())
         .then(text => {
@@ -50,8 +42,14 @@ if (!customElements.get('recently-viewed-products')) {
           const recommendations = html.querySelector('.products');
 
           if (recommendations && recommendations.innerHTML.trim().length) {
-            this.container.innerHTML = recommendations.innerHTML;
-            this.classList.add('product-recommendations--loaded');
+            if (this.marketplaceCards) {
+              const cards = new Map([...recommendations.children].map(card => [card.dataset.productHandle, card]));
+              const ordered = [...new Set(handles)].map(handle => cards.get(handle)).filter(Boolean);
+              this.container.replaceChildren(...ordered);
+            } else {
+              this.container.innerHTML = recommendations.innerHTML;
+            }
+            this.classList.toggle('product-recommendations--loaded', this.container.children.length > 0);
           }
 
         })

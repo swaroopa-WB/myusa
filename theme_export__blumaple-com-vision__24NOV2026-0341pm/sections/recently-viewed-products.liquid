@@ -8,6 +8,19 @@
 	assign disable_bottom_spacing = section.settings.disable_bottom_spacing
 
 -%}
+{% if request.page_type == 'product' %}
+  <section class="marketplace-content myusa-recent">
+    <div class="container">
+      <recently-viewed-products class="product-recommendations recently-viewed-products" data-product-handle="{{ product.handle }}" data-marketplace-cards>
+        <div class="marketplace-featured-heading">
+          <h2 class="section-title" id="recently-viewed-heading-{{ section.id }}">{{ section_heading | default: 'Recently viewed' | escape }}</h2>
+          {% if section_description != blank %}<div class="section-sub">{{ section_description }}</div>{% endif %}
+        </div>
+        <ul class="products products-grid" tabindex="0" aria-labelledby="recently-viewed-heading-{{ section.id }}"></ul>
+      </recently-viewed-products>
+    </div>
+  </section>
+{% else %}
 <div class="row">
 	<div class="small-12 columns">
 		<recently-viewed-products class="product-recommendations recently-viewed-products {% if mobile_swipe %} swipe-on-mobile{% endif %} section-spacing-padding{% if disable_top_spacing %} section-spacing--disable-top{% endif %}{% if disable_bottom_spacing %} section-spacing--disable-bottom{% endif %}" data-product-handle="{{ product.handle }}">
@@ -17,6 +30,7 @@
 		</recently-viewed-products>
 	</div>
 </div>
+{% endif %}
 <script src="{{ 'recently-viewed-products.js' | asset_url }}" defer="defer"></script>
 {% schema %}
 	{

@@ -1,20 +1,7 @@
 <footer class="marketplace-footer">
   <div class="footer-grid">
-    <div class="footer-brand">
-      <a class="logo" href="{{ routes.root_url }}">{% render 'myusa-logo', logo: section.settings.logo %}</a>
-      <p class="footer-desc">{{ section.settings.description | escape }}</p>
-      <div class="footer-social">
-        {% assign networks = 'facebook,instagram,twitter,youtube' | split: ',' %}
-        {% for network in networks %}
-          {% assign social_key = 'social_' | append: network | append: '_link' %}
-          {% if settings[social_key] != blank %}
-            <a class="social-btn" href="{{ settings[social_key] }}" aria-label="{{ network | capitalize }}">{% render 'svg-icons' with network %}</a>
-          {% endif %}
-        {% endfor %}
-      </div>
-    </div>
-    <div>
-      <div class="footer-col-title">Shop</div>
+    <div class="footer-column">
+      <h2 class="footer-col-title">Shop</h2>
       <div class="footer-links">
         {% if section.settings.shop_menu != blank %}
           {% for link in section.settings.shop_menu.links %}
@@ -29,20 +16,9 @@
         {% endif %}
       </div>
     </div>
-    <div>
-      <div class="footer-col-title">Customer Help</div>
-      <div class="footer-links">
-        <a href="{{ routes.account_url }}">Track My Order</a>
-        {% for policy in shop.policies %}
-          {% if policy.body != blank %}<a href="{{ policy.url }}">{{ policy.title | escape }}</a>{% endif %}
-        {% endfor %}
-        {% for link in section.settings.help_menu.links %}
-          <a href="{{ link.url }}">{{ link.title | escape }}</a>
-        {% endfor %}
-      </div>
-    </div>
-    <div>
-      <div class="footer-col-title">Company</div>
+
+    <div class="footer-column">
+      <h2 class="footer-col-title">MyUSA</h2>
       <div class="footer-links">
         {% for link in section.settings.company_menu.links %}
           <a href="{{ link.url }}">{{ link.title | escape }}</a>
@@ -52,9 +28,56 @@
         {% endfor %}
       </div>
     </div>
-    <div>
-      <div class="footer-col-title">Contact Us</div>
+
+    {%- capture policy_links -%}
+      {%- for policy in shop.policies -%}
+        {%- if policy.body != blank -%}<a href="{{ policy.url }}">{{ policy.title | escape }}</a>{%- endif -%}
+      {%- endfor -%}
+    {%- endcapture -%}
+    {% if policy_links != blank %}
+      <div class="footer-column">
+        <h2 class="footer-col-title">Store policies</h2>
+        <div class="footer-links">{{ policy_links }}</div>
+      </div>
+    {% endif %}
+
+    {% if shop.enabled_payment_types != empty or section.settings.show_product_payment_badges %}
+      <div class="footer-column">
+        <h2 class="footer-col-title">Payment methods</h2>
+        <ul class="footer-payments">
+          {% if shop.enabled_payment_types != empty %}
+            {% for type in shop.enabled_payment_types %}
+              {% assign payment_name = type | replace: '_', ' ' | capitalize %}
+              {% case type %}
+                {% when 'master' %}{% assign payment_name = 'Mastercard' %}
+                {% when 'google_pay' %}{% assign payment_name = 'Google Pay' %}
+                {% when 'apple_pay' %}{% assign payment_name = 'Apple Pay' %}
+                {% when 'paypal' %}{% assign payment_name = 'PayPal' %}
+                {% when 'american_express' %}{% assign payment_name = 'American Express' %}
+              {% endcase %}
+              <li><span class="footer-payment-logo" aria-hidden="true">{{ type | payment_type_svg_tag }}</span><span>{{ payment_name | escape }}</span></li>
+            {% endfor %}
+          {% else %}
+            {% assign badges = 'mastercard_color:Mastercard,phonepe_color:PhonePe,googlepay_color:Google Pay,visa_1_color:Visa' | split: ',' %}
+            {% for badge in badges %}
+              {% assign parts = badge | split: ':' %}
+              <li><span class="footer-payment-logo"><img src="https://trust.conversionbear.com/static/badges/{{ parts.first }}.svg" alt="" width="54" height="28" loading="lazy"></span><span>{{ parts.last | escape }}</span></li>
+            {% endfor %}
+          {% endif %}
+        </ul>
+      </div>
+    {% endif %}
+
+    <div class="footer-column">
+      <h2 class="footer-col-title">Customer support</h2>
       <div class="footer-links">
+        <a href="{{ routes.account_url }}">Track my order</a>
+        {% if pages.contact != blank %}
+          <a href="{{ pages.contact.url }}">Contact MyUSA</a>
+        {% endif %}
+        {% for link in section.settings.help_menu.links %}
+          <a href="{{ link.url }}">{{ link.title | escape }}</a>
+        {% endfor %}
         {% if section.settings.email != blank %}
           <a href="mailto:{{ section.settings.email | escape }}">{{ section.settings.email | escape }}</a>
         {% endif %}
@@ -62,18 +85,27 @@
           <a href="tel:{{ section.settings.phone | escape }}">{{ section.settings.phone | escape }}</a>
         {% endif %}
         {% if section.settings.whatsapp != blank %}
-          <a href="{{ section.settings.whatsapp }}">WhatsApp Support</a>
+          <a href="{{ section.settings.whatsapp }}">WhatsApp support</a>
         {% endif %}
       </div>
     </div>
   </div>
+
   <div class="footer-bottom">
-    <div class="footer-bottom-left">© {{ 'now' | date: '%Y' }} {{ shop.name | escape }}. All rights reserved. · Proudly serving India from the USA 🇺🇸✈🇮🇳</div>
-    <div class="footer-bottom-right">
-      {% for type in shop.enabled_payment_types %}
-        <span class="pay-badge">{{ type | payment_type_svg_tag }}</span>
+    <div class="footer-brand">
+      <a class="logo" href="{{ routes.root_url }}">{% render 'myusa-logo', logo: section.settings.logo %}</a>
+      {% if section.settings.description != blank %}<p class="footer-desc">{{ section.settings.description | escape }}</p>{% endif %}
+    </div>
+    <div class="footer-social">
+      {% assign networks = 'facebook,instagram,twitter,youtube' | split: ',' %}
+      {% for network in networks %}
+        {% assign social_key = 'social_' | append: network | append: '_link' %}
+        {% if settings[social_key] != blank %}
+          <a class="social-btn" href="{{ settings[social_key] }}" aria-label="{{ network | capitalize }}">{% render 'svg-icons' with network %}</a>
+        {% endif %}
       {% endfor %}
     </div>
+    <p class="footer-bottom-left">© {{ 'now' | date: '%Y' }} MyUSA Marketplace. All rights reserved.</p>
   </div>
 </footer>
 
@@ -107,6 +139,12 @@
       "type": "link_list",
       "id": "company_menu",
       "label": "Company menu"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_product_payment_badges",
+      "label": "Show product-page payment badges when Shopify provides none",
+      "default": true
     },
     {
       "type": "text",

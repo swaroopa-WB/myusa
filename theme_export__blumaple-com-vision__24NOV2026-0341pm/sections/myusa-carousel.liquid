@@ -22,14 +22,14 @@
     {% else %}
       {% assign slide_link = routes.collections_url | append: '/' | append: target_handle %}
     {% endif %}
-    <article class="marketplace-carousel-slide" data-category-slide role="group" aria-roledescription="slide" aria-label="{{ forloop.index }} of {{ banner_keys.size }}"{% unless forloop.first %} hidden{% endunless %}>
+    <article class="marketplace-carousel-slide{% if slide_image == blank %} marketplace-carousel-slide--text marketplace-carousel-slide--{{ key }}{% endif %}" data-category-slide role="group" aria-roledescription="slide" aria-label="{{ forloop.index }} of {{ banner_keys.size }}"{% unless forloop.first %} hidden{% endunless %}>
+      {% if slide_image != blank %}
       <div class="marketplace-carousel-media">
         {% if slide_link != blank %}<a href="{{ slide_link | escape }}" aria-label="Shop {{ section.settings[title_key] | escape }}">{% endif %}
-        {% if slide_image != blank %}
           {{ slide_image | image_url: width: 2200 | image_tag: widths: '600, 900, 1400, 1800, 2200', sizes: '(max-width: 1448px) 96vw, 1400px', loading: 'lazy', alt: '' }}
-        {% endif %}
         {% if slide_link != blank %}</a>{% endif %}
       </div>
+      {% endif %}
       <div class="marketplace-carousel-copy">
         <h2>{{ section.settings[title_key] | escape }}</h2>
         <p>{{ section.settings[text_key] | escape }}</p>

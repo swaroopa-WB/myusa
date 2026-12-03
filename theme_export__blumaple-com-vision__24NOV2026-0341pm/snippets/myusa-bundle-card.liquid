@@ -1,0 +1,13 @@
+<div class="myusa-bundle-card">
+  <label class="myusa-bundle-select">
+    <input type="checkbox" aria-label="{% if current %}This item{% else %}Include{% endif %} {{ item.title | escape }}" data-bundle-item value="{{ variant.id }}" data-price="{{ variant.price }}" data-savings="{{ variant.compare_at_price | default: variant.price | minus: variant.price | at_least: 0 }}" checked {% if current %}disabled{% endif %}>
+    {% if current %}<span>This item</span>{% endif %}
+  </label>
+  <a href="{{ item.url }}" class="myusa-bundle-product">
+    {% if item.featured_image %}
+      {{ item.featured_image | image_url: width: 240 | image_tag: loading: 'lazy', widths: '120, 240', sizes: '120px' }}
+    {% endif %}
+    <span>{{ item.title | escape }}</span>
+  </a>
+  <strong>{{ variant.price | money }}</strong>
+</div>

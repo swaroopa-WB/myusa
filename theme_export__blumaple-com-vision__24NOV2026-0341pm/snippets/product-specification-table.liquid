@@ -1,8 +1,6 @@
-<table class="product-specification-table">
-  <tbody>
+{%- capture rows -%}
     {%- assign metafields = block.settings.content | newline_to_br | strip_newlines | split: '<br />' -%}
     {%- for key_value in metafields -%}
-      <tr>
       {%- liquid
         assign parts = key_value | split: ':'
         assign label = parts.first | strip | replace: '"', ''
@@ -23,12 +21,14 @@
               render 'product-specification-metafield', metafield: metafield, metafield_type: metafield_type, metafield_value: sub_metafield, comma: comma
               
             endfor
-          elsif metafield.value
+          elsif metafield.value != nil
             render 'product-specification-metafield', metafield: metafield, metafield_type: metafield.type, metafield_value: metafield.value
           endif
         endcapture
       -%}
-        <th>{{ label }}</th>
+      {%- unless hide_missing and metafield_value_output == blank -%}
+      <tr>
+        <th>{{ label | escape }}</th>
         <td>
           {%- liquid
             if metafield_value_output == blank
@@ -39,6 +39,9 @@
           -%}
         </td>
       </tr>
+      {%- endunless -%}
     {%- endfor -%}
-  </tbody>
-</table>
+{%- endcapture -%}
+{%- if rows != blank -%}
+  <table class="product-specification-table"><tbody>{{ rows }}</tbody></table>
+{%- endif -%}

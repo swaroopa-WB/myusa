@@ -1,7 +1,11 @@
 {{- 'product.css' | asset_url | stylesheet_tag -}}
+{{- 'myusa-product-detail.css' | asset_url | stylesheet_tag -}}
+<script src="{{ 'myusa-product-actions.js' | asset_url }}" defer></script>
+<script src="{{ 'myusa-product-bundle.js' | asset_url }}" defer></script>
+<script src="{{ 'myusa-product-payments.js' | asset_url }}" defer></script>
 {%- liquid
 	assign first_3d_model = product.media | where: "media_type", "model" | first
-	assign thumbnail_position = section.settings.thumbnail_position
+	assign thumbnail_position = 'bottom'
 	assign media_aspect_ratio = section.settings.media_aspect_ratio
 
 	assign image_index = -1
@@ -31,10 +35,11 @@
   <link id="ModelViewerOverride" rel="stylesheet" href="{{ 'product-model-viewer-ui.css' | asset_url }}" media="print" onload="this.media='all'">
 {%- endif -%}
 
-<div class="thb-product-detail product" data-handle="{{ product.handle }}">
+<div class="thb-product-detail product myusa-product-detail{% if product.media.size == 0 %} myusa-product-detail--no-media{% endif %}" data-handle="{{ product.handle }}">
   <div class="row">
 		<div class="small-12 columns">
-			<div class="product-grid-container">
+			<div class="product-grid-container myusa-pdp-grid">
+				{%- if product.media.size > 0 -%}
 				<div class="product-gallery-sticky">
 			    <div class="product-gallery-container thumbnails-{{ thumbnail_position }}" id="MediaGallery-{{ section.id }}">
 						<div class="product-image-container">
@@ -44,7 +49,7 @@
 										assign image_index = image_index | plus: 1
 										assign first_image = featured_media.preview_image
 									-%}
-		              {%- render 'product-media', product: product, section: section, forloop: false, media: featured_media, sizes: sizes, variant_images: variant_images, media_aspect_ratio: media_aspect_ratio, hide_variants: hide_variants, priority: 'high', display_captions: display_captions -%}
+		              {%- render 'product-media', product: product, section: section, forloop: false, media: featured_media, sizes: sizes, variant_images: variant_images, media_aspect_ratio: media_aspect_ratio, hide_variants: hide_variants, priority: 'high', display_captions: display_captions, marketplace_gallery: true -%}
 		            {%- endif -%}
 			          {%- for media in product.media -%}
 									{%- unless media.id == featured_media.id -%}
@@ -59,7 +64,7 @@
                         assign priority = 'high'
 											endif
 										-%}
-                    {%- render 'product-media', product: product, section: section, forloop: forloop, media: media, sizes: sizes, variant_images: variant_images, media_aspect_ratio: media_aspect_ratio, hide_variants: hide_variants, priority: priority, display_captions: display_captions -%}
+                    {%- render 'product-media', product: product, section: section, forloop: forloop, media: media, sizes: sizes, variant_images: variant_images, media_aspect_ratio: media_aspect_ratio, hide_variants: hide_variants, priority: priority, display_captions: display_captions, marketplace_gallery: true -%}
 									{%- endunless -%}
 			          {%- endfor -%}
 								{%- if product.media.size > 1 -%}
@@ -69,46 +74,20 @@
 							<scroll-shadow>
 								<div id="Product-Thumbnails" class="product-thumbnail-container" data-hide-variants="{{ hide_variants }}">
 									{%- if featured_media != null -%}
-										{%- render 'product-thumbnail', product: product, media: featured_media, forloop: false, variant_images: variant_images, media_aspect_ratio: media_aspect_ratio, hide_variants: hide_variants -%}
+										{%- render 'product-thumbnail', product: product, media: featured_media, forloop: false, variant_images: variant_images, media_aspect_ratio: media_aspect_ratio, hide_variants: hide_variants, marketplace_gallery: true -%}
 									{%- endif -%}
 									{%- for media in product.media -%}
 										{%- unless media.id == featured_media.id -%}
-                    {%- render 'product-thumbnail', product: product, media: media, forloop: forloop, variant_images: variant_images, media_aspect_ratio: media_aspect_ratio, hide_variants: hide_variants -%}
+                    {%- render 'product-thumbnail', product: product, media: media, forloop: forloop, variant_images: variant_images, media_aspect_ratio: media_aspect_ratio, hide_variants: hide_variants, marketplace_gallery: true -%}
 										{%- endunless -%}
 									{%- endfor -%}
 								</div>
 							</scroll-shadow>
 						</div>
 			    </div>
-					{%- assign info_boxes = section.blocks | where: "type", "info_box" -%}
-					{%- if info_boxes.size > 0 -%}
-					{{- 'info-box.css' | asset_url | stylesheet_tag -}}
-					<div class="product--infobox-container">
-						{%- for info_box in info_boxes %}
-							<div class="product--infobox" style="--info-box-bg: {{ info_box.settings.info_box_bg }};--info-box-color: {{ info_box.settings.info_box_color }};">
-								{% if info_box.settings.image %}
-								<span class="product--infobox-image">
-									{%- render 'responsive-image', image: info_box.settings.image, sizes: '24x24,48x48' -%}
-								</span>
-								{%- else -%}
-								<span class="product--infobox-image">
-									{% render 'svg-icons-inline', icon: info_box.settings.icon %}
-								</span>
-								{%- endif -%}
-								<span>{{ info_box.settings.text }}</span>
-								{% if info_box.settings.link %}
-								<a href="{{ info_box.settings.link }}" class="product--infobox-link"></a>
-								{%- endif -%}
-							</div>
-						{%- endfor -%}
-					</div>
-					{%- endif -%}
-				</div>
-		    <div class="product-information">
-					<div id="ProductInfo-{{ section.id }}" class="product-information--inner">
-						{%- render 'product-information', product: product, section: section, update_url: true, pickup: true, first_image: first_image, hide_variants: hide_variants -%}
-					</div>
-		    </div>
+        </div>
+        {%- endif -%}
+        {%- render 'myusa-product-information', product: product, section: section, hide_variants: hide_variants, first_image: first_image -%}
 			</div>
 		</div>
   </div>
@@ -182,6 +161,28 @@
   "tag": "section",
   "class": "product-section",
 	"settings": [
+    {
+      "type": "header",
+      "content": "MyUSA marketplace"
+    },
+    {
+      "type": "url",
+      "id": "marketplace_support_url",
+      "label": "Order support URL",
+      "info": "Enter a link to the MyUSA support page."
+    },
+    {
+      "type": "text",
+      "id": "marketplace_shipping_carriers",
+      "label": "Shipping carriers",
+      "info": "Enter the carrier names you use, separated by commas."
+    },
+    {
+      "type": "richtext",
+      "id": "marketplace_faqs",
+      "label": "Marketplace FAQs",
+      "default": "<p><strong>Where does my order ship from?</strong> Check the shipping origin on the listing when it is available.</p><p><strong>When will my order arrive?</strong> Use the delivery information shown for your address when available.</p><p><strong>How are shipping and import charges handled?</strong> Check the listing and checkout for the charges shown for your order.</p><p><strong>How can I check compatibility?</strong> Check the manufacturer’s specifications, including dimensions and power requirements where relevant.</p><p><strong>Can I return an item?</strong> Check MyUSA’s refund policy for eligibility and instructions.</p><p><strong>How can I get help with an order?</strong> Contact MyUSA with your order number and a description of the issue.</p>"
+    },
 		{
 			"type": "checkbox",
 			"id": "enable_sticky_add_to_cart",
@@ -2344,7 +2345,7 @@
           "id": "color_active_segment",
           "label": "Active segment",
           "default": "#151515"
-        },
+        }
       ]
     },
 		{

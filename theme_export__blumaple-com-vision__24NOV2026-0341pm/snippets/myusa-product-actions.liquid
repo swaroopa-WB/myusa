@@ -1,0 +1,12 @@
+<myusa-product-actions class="myusa-pdp-actions" data-product-id="{{ product.id }}" data-title="{{ product.title | escape }}" hidden>
+  <div class="myusa-pdp-action-buttons">
+    <button type="button" data-wishlist aria-label="Wishlist" aria-pressed="false" title="Wishlist">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5S3 15.4 3 9.5a4.5 4.5 0 0 1 9-1 4.5 4.5 0 0 1 9 1c0 5.9-9 11-9 11Z"/></svg>
+    </button>
+    <button type="button" data-share aria-label="Share product" title="Share product">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="5" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m8.2 10.7 7.6-4.4M8.2 13.3l7.6 4.4"/></svg>
+    </button>
+  </div>
+  <p class="myusa-pdp-action-status" role="status"></p>
+  <input data-share-url type="url" aria-label="Product link" value="{{ product.url | prepend: shop.url | escape }}" readonly hidden>
+</myusa-product-actions>

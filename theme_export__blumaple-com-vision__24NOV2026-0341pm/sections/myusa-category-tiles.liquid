@@ -11,20 +11,13 @@
 {% assign menu = linklists['main-menu'] %}
 
 <nav class="marketplace-category-tiles" aria-label="Shop by category">
+  <h2 class="marketplace-category-heading">Shop by category</h2>
   <ul class="marketplace-category-grid" role="list">
     {% for category in categories %}
-      {% assign image_key = 'tile_image_' | append: forloop.index %}
       {% assign link_key = 'tile_link_' | append: forloop.index %}
-      {% assign tile_image = section.settings[image_key] %}
       {% assign tile_link = section.settings[link_key] %}
       {% assign category_handle = category | handleize %}
       {% assign category_collection = collections[category_handle] %}
-      {% assign collection_image = category_collection.image %}
-      {% if collection_image == blank and category_collection != blank %}
-        {% assign first_product = category_collection.products.first %}
-        {% assign collection_image = first_product.featured_image %}
-      {% endif %}
-      {% assign category_image = tile_image | default: collection_image %}
       {% unless tile_link contains '/collections/' %}
         {% assign tile_link = blank %}
         {% for parent in menu.links %}
@@ -44,12 +37,8 @@
       {% endif %}
       <li>
         <a class="marketplace-category-tile" href="{{ tile_link | escape }}">
-          <div class="marketplace-category-art{% if category_image != blank %} marketplace-category-art--image{% endif %}">
-            {% if category_image != blank %}
-              {{ category_image | image_url: width: 480 | image_tag: widths: '160, 240, 320, 480', sizes: '(max-width: 520px) 50vw, (max-width: 900px) 25vw, 13vw', loading: 'lazy', alt: '' }}
-            {% else %}
-              {% render 'myusa-category-icon', category: category %}
-            {% endif %}
+          <div class="marketplace-category-art">
+            {% render 'myusa-category-icon', category: category %}
           </div>
           <span>{{ category | escape }}</span>
         </a>

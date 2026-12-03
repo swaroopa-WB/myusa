@@ -25,7 +25,7 @@
           <ul class="marketplace-brands-group" role="list"{% if copy == 2 %} aria-hidden="true"{% endif %}>
             {% for block in section.blocks %}
               <li class="brand-pill"{% if copy == 1 %} {{ block.shopify_attributes }}{% endif %}>
-                {% render 'myusa-brand-mark', name: block.settings.name, logo: block.settings.logo %}
+                {% render 'myusa-brand-mark', name: block.settings.name %}
               </li>
             {% else %}
               {% for name in default_brands %}

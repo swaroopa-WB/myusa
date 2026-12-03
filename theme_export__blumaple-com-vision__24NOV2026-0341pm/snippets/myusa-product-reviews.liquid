@@ -1,0 +1,79 @@
+{%- liquid
+  assign scale_max = rating.scale_max | plus: 0
+  assign editorial = facts.editorial_review
+  assign editorial_image = facts.editorial_review_image.value
+  assign strengths = facts.review_strengths.value
+  assign tradeoffs = facts.review_tradeoffs.value
+  assign breakdown = facts.review_rating_breakdown.value
+  assign rating_levels = '5,4,3,2,1' | split: ','
+  assign breakdown_total = 0
+  for level in rating_levels
+    assign count = breakdown[level] | plus: 0
+    assign breakdown_total = breakdown_total | plus: count
+  endfor
+-%}
+<div class="myusa-pdp-review-content">
+  {% if editorial.value != blank %}
+    <article class="myusa-pdp-editorial">
+      {% if editorial_image.media_type == 'image' %}
+        {{ editorial_image | image_url: width: 480 | image_tag: loading: 'lazy', widths: '180, 320, 480', sizes: '(max-width: 600px) 75vw, 180px' }}
+      {% endif %}
+      <div>
+        <h3>MyUSA editorial review</h3>
+        {{ editorial | metafield_tag }}
+      </div>
+    </article>
+  {% endif %}
+
+  {% if rating != blank or review_count > 0 or breakdown_total > 0 %}
+    <div class="myusa-pdp-review-summary">
+      <div class="myusa-pdp-review-overall">
+        <h3>Customer ratings</h3>
+        {% if scale_max > 0 %}
+          {% assign fill = rating.rating | times: 100.0 | divided_by: scale_max | at_least: 0 | at_most: 100 %}
+          <p class="myusa-pdp-review-score">{{ rating.rating | round: 2 }} <span>out of {{ scale_max | round: 1 }}</span></p>
+          <span class="myusa-pdp-review-stars" aria-hidden="true" style="--review-fill: {{ fill }}%">
+            ★★★★★<span>★★★★★</span>
+          </span>
+        {% endif %}
+        {% if review_count > 0 %}
+          <p class="myusa-pdp-review-count">Based on {{ review_count }} {% if review_count == 1 %}rating{% else %}ratings{% endif %}</p>
+        {% endif %}
+      </div>
+      {% if breakdown_total > 0 %}
+        <ul class="myusa-pdp-review-breakdown" aria-label="Rating breakdown">
+          {% for level in rating_levels %}
+            {% assign count = breakdown[level] | plus: 0 %}
+            {% assign percentage = count | times: 100.0 | divided_by: breakdown_total | round %}
+            <li>
+              <span>{{ level }} {% if level == '1' %}star{% else %}stars{% endif %}</span>
+              <span class="myusa-pdp-review-bar" aria-hidden="true"><span style="width: {{ percentage | at_least: 0 | at_most: 100 }}%"></span></span>
+              <span>{{ percentage }}%</span>
+            </li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+    </div>
+  {% endif %}
+
+  {% if strengths != blank or tradeoffs != blank %}
+    <div class="myusa-pdp-review-notes">
+      {% if strengths != blank %}
+        <div><h3>Strengths</h3><ul>{% for item in strengths %}<li>{{ item | escape }}</li>{% endfor %}</ul></div>
+      {% endif %}
+      {% if tradeoffs != blank %}
+        <div><h3>Things to consider</h3><ul>{% for item in tradeoffs %}<li>{{ item | escape }}</li>{% endfor %}</ul></div>
+      {% endif %}
+    </div>
+  {% endif %}
+
+  {% if app_blocks != empty %}
+    <div class="myusa-pdp-review-app">
+      {% for block in app_blocks %}{% render block %}{% endfor %}
+    </div>
+  {% elsif rating != blank or review_count > 0 or breakdown_total > 0 %}
+    <p class="myusa-pdp-review-empty">Written reviews aren’t available for this listing.</p>
+  {% else %}
+    <p class="myusa-pdp-review-empty">No customer reviews are available for this listing.</p>
+  {% endif %}
+</div>

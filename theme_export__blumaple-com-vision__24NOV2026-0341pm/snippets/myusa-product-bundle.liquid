@@ -1,0 +1,54 @@
+{% assign current = product.selected_or_first_available_variant %}
+{% if current.available and current.quantity_rule.min == 1 and current.requires_selling_plan != true %}
+  {% assign bundle_products = product.metafields.custom.complementary_products.value %}
+  {% if bundle_products == blank and theme.role == 'development' and product.id == 14681596035442 %}
+    {% assign sample_handles = 'uni-usb-c-to-ethernet-adapter-driver-free-rj45-to-usb-c-thunderbolt-3-4-compatible-1gbps-type-c-gigabit-ethernet-lan-network-adapter-for-macbook-pro-air-iphone-15-pro-max-xps-midnight-blue|phizli-50ft-ethernet-cablecat-8-ethernet-cable-with-40gbps-2000mhz-high-speed-internet-cable-50-foot-lan-cable-gold-plated-rj45-connector-for-modem-router-ps3-4-5-gaming-pc-black' | split: '|' %}
+    {% assign bundle_products = sample_handles %}
+    {% assign is_sample = true %}
+  {% endif %}
+  {% capture add_ons %}
+    {% assign count = 0 %}
+    {% assign total = current.price %}
+    {% assign savings = current.compare_at_price | default: current.price | minus: current.price | at_least: 0 %}
+    {% for entry in bundle_products %}
+      {% assign item = entry %}
+      {% if is_sample %}{% assign item = all_products[entry] %}{% endif %}
+      {% assign variant = item.selected_or_first_available_variant %}
+      {% if item.id != product.id and item.has_only_default_variant and variant.available and variant.quantity_rule.min == 1 and variant.requires_selling_plan != true %}
+        {% render 'myusa-bundle-card', item: item, variant: variant %}
+        {% assign count = count | plus: 1 %}
+        {% assign total = total | plus: variant.price %}
+        {% assign item_savings = variant.compare_at_price | default: variant.price | minus: variant.price | at_least: 0 %}
+        {% assign savings = savings | plus: item_savings %}
+        {% if count == 2 %}{% break %}{% endif %}
+      {% endif %}
+    {% endfor %}
+  {% endcapture %}
+  {% if count > 0 %}
+    <myusa-product-bundle class="myusa-bundle" data-cart-add="{{ routes.cart_add_url }}.js" data-cart="{{ routes.cart_url }}" data-currency="{{ cart.currency.iso_code | default: localization.country.currency.iso_code }}">
+      <h2>Frequently bought together</h2>
+      <div class="myusa-bundle-items">
+        {% render 'myusa-bundle-card', item: product, variant: current, current: true %}
+        {{ add_ons }}
+      </div>
+      {% assign selected_count = count | plus: 1 %}
+      {% assign original_total = total | plus: savings %}
+      <div class="myusa-bundle-footer">
+        <div class="myusa-bundle-totals">
+          <div><span>Selected total</span> <strong data-bundle-total>{{ total | money }}</strong></div>
+          <p data-bundle-savings{% if savings == 0 %} hidden{% endif %}>
+            {% if savings > 0 %}You save {{ savings | money }} ({{ savings | times: 100.0 | divided_by: original_total | round }}%){% endif %}
+          </p>
+        </div>
+        <div class="myusa-bundle-cta">
+          <span data-bundle-count aria-live="polite">{{ selected_count }} items selected</span>
+          <button type="button" data-bundle-add disabled>
+            <span class="myusa-bundle-cart-icon" aria-hidden="true">{% render 'svg-icons' with 'cart' %}</span>
+            <span data-bundle-add-label>Add {{ selected_count }} to Bag</span>
+          </button>
+        </div>
+      </div>
+      <p data-bundle-status role="status"></p>
+    </myusa-product-bundle>
+  {% endif %}
+{% endif %}

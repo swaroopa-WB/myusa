@@ -1,6 +1,9 @@
 {% for link in links %}
   <li class="marketplace-nav-entry">
-    {% if link.links.size > 0 %}
+    {% assign menu_title = link.title | strip | downcase %}
+    {% if menu_title == 'blumaple business' or menu_title == 'track order' %}
+      <span class="nav-item nav-item--static">Track Order</span>
+    {% elsif link.links.size > 0 %}
       <details class="marketplace-nav-dropdown">
         <summary class="nav-item">{{ link.title | escape }}</summary>
         <ul class="marketplace-submenu">

@@ -4,6 +4,10 @@ if (!customElements.get('variant-selects')) {
    *  @class
    *  @function VariantSelects
    */
+  function productSubmitButtons(form) {
+    return form.closest('[data-marketplace-purchase]') ? form.querySelectorAll('.single-add-to-cart-button') : document.querySelectorAll('.single-add-to-cart-button');
+  }
+
   class VariantSelects extends HTMLElement {
     constructor() {
       super();
@@ -199,15 +203,17 @@ if (!customElements.get('variant-selects')) {
     }
 
     getSectionsToRender() {
-      return [`price-${this.dataset.section}`, `price-${this.dataset.section}--sticky`, `product-image-${this.dataset.section}--sticky`, `inventory-${this.dataset.section}`, `sku-${this.dataset.section}`, `quantity-${this.dataset.section}`];
+      return [`price-${this.dataset.section}`, `price-${this.dataset.section}--sticky`, `product-image-${this.dataset.section}--sticky`, `inventory-${this.dataset.section}`, `sku-${this.dataset.section}`, `quantity-${this.dataset.section}`, `marketplace-stock-${this.dataset.section}`, `marketplace-availability-${this.dataset.section}`, `marketplace-bundle-${this.dataset.section}`];
     }
 
     renderProductInfo() {
-      let sections = this.getSectionsToRender();
+      const sections = this.getSectionsToRender();
+      const variant = this.currentVariant;
 
-      fetch(`${this.dataset.url}?variant=${this.currentVariant.id}&section_id=${this.dataset.section}`)
+      fetch(`${this.dataset.url}?variant=${variant.id}&section_id=${this.dataset.section}`)
         .then((response) => response.text())
         .then((responseText) => {
+          if (this.currentVariant?.id !== variant.id) return;
           const html = new DOMParser().parseFromString(responseText, 'text/html');
 
           sections.forEach((id) => {
@@ -233,7 +239,7 @@ if (!customElements.get('variant-selects')) {
       if (!productForm) return;
 
       const productTemplate = productForm.closest('.product-form').getAttribute('template');
-      const submitButtons = document.querySelectorAll('.single-add-to-cart-button');
+      const submitButtons = productSubmitButtons(productForm);
 
       if (!submitButtons) return;
       submitButtons.forEach((submitButton) => {
@@ -246,12 +252,12 @@ if (!customElements.get('variant-selects')) {
           if (text) submitButtonText.textContent = text;
         } else {
           submitButton.removeAttribute('disabled');
-          submitButton.classList.remove('loading');
+          submitButton.classList.remove('loading', 'sold-out');
 
           if (productTemplate?.includes('pre-order')) {
             submitButtonText.textContent = window.theme.variantStrings.preOrder;
           } else {
-            submitButtonText.textContent = window.theme.variantStrings.addToCart;
+            submitButtonText.textContent = productForm.closest('[data-marketplace-purchase]') ? 'Add to Bag' : window.theme.variantStrings.addToCart;
           }
 
         }
@@ -261,7 +267,15 @@ if (!customElements.get('variant-selects')) {
     }
 
     setUnavailable() {
-      const submitButtons = document.querySelectorAll('.single-add-to-cart-button');
+      const productForm = document.getElementById(`product-form-${this.dataset.section}`);
+      if (!productForm) return;
+      const submitButtons = productSubmitButtons(productForm);
+      for (const key of ['stock', 'availability']) {
+        const status = document.getElementById(`marketplace-${key}-${this.dataset.section}`);
+        if (status) status.textContent = window.theme.variantStrings.unavailable;
+      }
+      const bundle = document.getElementById(`marketplace-bundle-${this.dataset.section}`);
+      if (bundle) bundle.replaceChildren();
       const price = document.getElementById(`price-${this.dataset.section}`);
       const price_fixed = document.getElementById(`price-${this.dataset.section}--sticky`);
 
@@ -629,10 +643,8 @@ if (!customElements.get('product-slider')) {
     buildItems() {
       this.activeImages = Array.from(this.querySelectorAll('.product-images__slide.is-active .product-single__media-image'));
 
-      return this.activeImages.map((item) => {
-        let index = [].indexOf.call(item.parentNode.parentNode.children, item.parentNode);
-
-        let activelink = item.querySelector('.product-single__media-zoom');
+      return this.activeImages.map((item, index) => {
+        const activelink = item.querySelector('.product-single__media-zoom');
 
         activelink.dataset.index = index;
         return {
@@ -732,7 +744,10 @@ if (!customElements.get('product-form')) {
         return;
       }
 
-      const submitButtons = document.querySelectorAll('.single-add-to-cart-button');
+      const submitButtons = this.hasAttribute('data-marketplace-purchase')
+        ? this.form.querySelectorAll('.single-add-to-cart-button')
+        : document.querySelectorAll('.single-add-to-cart-button');
+      if ([...submitButtons].some(button => button.classList.contains('loading'))) return;
 
       submitButtons.forEach((submitButton) => {
         if (submitButton.classList.contains('loading')) return;

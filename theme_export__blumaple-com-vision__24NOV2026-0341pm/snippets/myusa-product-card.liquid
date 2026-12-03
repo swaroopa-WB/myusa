@@ -1,6 +1,6 @@
 {% assign variant = item.selected_or_first_available_variant %}
-{% capture source_label %}{% render 'myusa-product-source', product: item %}{% endcapture %}
-{% assign source_label = source_label | strip %}
+{% assign vendor_key = item.vendor | strip | downcase %}
+{% assign store_vendor_labels = 'usa warehouse,us warehouse,us store,usa store,india warehouse,india store' | split: ',' %}
 {% assign image_sizes = '(max-width: 600px) 50vw, (max-width: 900px) 33vw, (max-width: 1240px) 25vw, 17vw' %}
 {% if collection_grid %}
   {% assign desktop_image_size = 100 | divided_by: collection_columns %}
@@ -26,12 +26,14 @@
     </div>
   </a>
   <div class="product-info">
-    {% if source_label == blank and item.vendor != blank %}<div class="product-brand">{{ item.vendor | escape }}</div>{% endif %}
+    {% if item.vendor != blank %}
+      {% unless store_vendor_labels contains vendor_key %}<div class="product-brand">{{ item.vendor | escape }}</div>{% endunless %}
+    {% endif %}
     <div class="product-name"><a href="{{ item.url }}" data-no-instant>{{ item.title | escape }}</a></div>
     <div class="price-group">
       <div class="price-inr">{% if item.price_varies %}From {% endif %}{{ item.price | money }}</div>
       {% if item.compare_at_price > item.price %}<s class="price-old">{{ item.compare_at_price | money }}</s>{% endif %}
-      {{ source_label }}
+      {% render 'myusa-product-source', product: item %}
     </div>
     {% assign review_rating = item.metafields.reviews.rating.value %}
     {% assign rating_score = review_rating.rating | plus: 0 %}

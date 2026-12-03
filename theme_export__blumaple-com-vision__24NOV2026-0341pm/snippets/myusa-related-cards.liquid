@@ -1,0 +1,41 @@
+{%- assign selected_ids = '|' | append: product.id | append: '|' -%}
+{%- assign shown = 0 -%}
+{%- if recommendations.performed -%}
+  {%- for item in recommendations.products limit: limit -%}
+    {%- unless item.id == product.id -%}
+      <li data-related-id="{{ item.id }}">{% render 'myusa-product-card', item: item %}</li>
+    {%- endunless -%}
+  {%- endfor -%}
+{%- else -%}
+  {%- for collection in product.collections -%}
+    {%- for item in collection.products limit: 50 -%}
+      {%- assign token = '|' | append: item.id | append: '|' -%}
+      {%- unless selected_ids contains token or item.available == false -%}
+        {%- assign same_group = false -%}
+        {%- if product.category.id != blank and item.category.id == product.category.id -%}
+          {%- assign same_group = true -%}
+        {%- elsif product.type != blank and item.type == product.type -%}
+          {%- assign same_group = true -%}
+        {%- endif -%}
+        {%- if same_group -%}
+          <li data-related-id="{{ item.id }}">{% render 'myusa-product-card', item: item %}</li>
+          {%- assign selected_ids = selected_ids | append: item.id | append: '|' -%}
+          {%- assign shown = shown | plus: 1 -%}
+        {%- endif -%}
+      {%- endunless -%}
+      {%- if shown >= limit -%}{%- break -%}{%- endif -%}
+    {%- endfor -%}
+    {%- if shown >= limit -%}{%- break -%}{%- endif -%}
+  {%- endfor -%}
+  {%- if shown < limit -%}
+    {%- assign fallback = collections['trending'] | default: collections.all -%}
+    {%- for item in fallback.products limit: 50 -%}
+      {%- assign token = '|' | append: item.id | append: '|' -%}
+      {%- unless selected_ids contains token or item.available == false -%}
+        <li data-related-id="{{ item.id }}">{% render 'myusa-product-card', item: item %}</li>
+        {%- assign shown = shown | plus: 1 -%}
+      {%- endunless -%}
+      {%- if shown >= limit -%}{%- break -%}{%- endif -%}
+    {%- endfor -%}
+  {%- endif -%}
+{%- endif -%}

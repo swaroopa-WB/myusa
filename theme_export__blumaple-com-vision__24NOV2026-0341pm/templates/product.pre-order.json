@@ -122,11 +122,11 @@
         "561eac20-aae8-4774-91be-f5693346c253"
       ],
       "settings": {
-        "enable_sticky_add_to_cart": true,
+        "enable_sticky_add_to_cart": false,
         "show_taxes_included": true,
         "thumbnail_position": "left",
         "media_aspect_ratio": "adapt",
-        "display_captions": true,
+        "display_captions": false,
         "hide_variants": false,
         "lightbox": true,
         "enable_video_looping": false
@@ -134,6 +134,7 @@
     },
     "16623877721f33fb14": {
       "type": "spacer",
+      "disabled": true,
       "settings": {
         "spacer_mobile": 35,
         "spacer_desktop": 90,
@@ -143,6 +144,7 @@
     },
     "d0a8ec14-e408-4c33-ad5a-bd6a19ccef04": {
       "type": "background-video",
+      "disabled": true,
       "blocks": {
         "template--17918041391386__d0a8ec14-e408-4c33-ad5a-bd6a19ccef04-167689528272e1adf9-1": {
           "type": "heading",
@@ -177,6 +179,7 @@
     },
     "16623743398765981b": {
       "type": "rich-text",
+      "disabled": true,
       "blocks": {
         "556ecd80-b6cb-4cb5-a739-5c5ff2cc28f8": {
           "type": "image",
@@ -219,6 +222,7 @@
     },
     "7fbd88bb-4db5-40ac-9337-88c3bb39be3d": {
       "type": "rich-text",
+      "disabled": true,
       "blocks": {
         "024106c4-7001-4fbb-b620-b9de577341fe": {
           "type": "image",
@@ -243,6 +247,7 @@
     },
     "3a444c86-680e-4deb-b870-63aec684439f": {
       "type": "media-grid",
+      "disabled": true,
       "blocks": {
         "template--17918041391386__3a444c86-680e-4deb-b870-63aec684439f-16768955574efec445-0": {
           "type": "media",
@@ -380,6 +385,7 @@
     },
     "0e93ba7e-195e-407f-9b80-7d265aa6e1e2": {
       "type": "spacer",
+      "disabled": true,
       "settings": {
         "spacer_mobile": 40,
         "spacer_desktop": 70,
@@ -389,6 +395,7 @@
     },
     "16623873609e87da8b": {
       "type": "multicolumn",
+      "disabled": true,
       "blocks": {
         "1662387360fb14d4f3-0": {
           "type": "column",
@@ -448,6 +455,7 @@
     },
     "c4204c3f-0267-4094-942b-cbef4c9c0a87": {
       "type": "spacer",
+      "disabled": true,
       "settings": {
         "spacer_mobile": 0,
         "spacer_desktop": 50,
@@ -457,6 +465,7 @@
     },
     "081e2acc-aa6a-4a72-9347-fb8bb370af80": {
       "type": "scrolling-content",
+      "disabled": true,
       "blocks": {
         "383ea750-0663-42e7-8ab5-faef83816d22": {
           "type": "section",
@@ -511,6 +520,7 @@
     },
     "d5ba2a2b-8bd0-4354-b15b-a335dd1b21ad": {
       "type": "spacer",
+      "disabled": true,
       "settings": {
         "spacer_mobile": 40,
         "spacer_desktop": 70,
@@ -520,6 +530,7 @@
     },
     "245ee280-dfa9-4791-91ed-b65a153cc976": {
       "type": "tabbed-content",
+      "disabled": true,
       "blocks": {
         "aab3af59-da6e-4438-a635-b38db53647da": {
           "type": "tab",
@@ -574,6 +585,7 @@
     },
     "1248ec67-11cc-458d-b67b-97e43ce4f960": {
       "type": "spacer",
+      "disabled": true,
       "settings": {
         "spacer_mobile": 20,
         "spacer_desktop": 65,
@@ -583,6 +595,7 @@
     },
     "1663667029efc274af": {
       "type": "collapsible-content",
+      "disabled": true,
       "blocks": {
         "cd3d35fb-4237-4e0c-b360-523aae405e51": {
           "type": "collapsible_tab",
@@ -663,11 +676,13 @@
     },
     "16625458859c68803a": {
       "type": "apps",
+      "disabled": true,
       "settings": {
       }
     },
     "1662552569cce2536d": {
       "type": "spacer",
+      "disabled": true,
       "settings": {
         "spacer_mobile": 60,
         "spacer_desktop": 80,
@@ -675,16 +690,30 @@
         "border_separator_full": false
       }
     },
+    "recently-viewed": {
+      "type": "recently-viewed-products",
+      "settings": {
+        "heading": "Recently viewed",
+        "description": "",
+        "mobile_swipe": true
+      }
+    },
     "product-recommendations": {
       "type": "product-recommendations",
       "settings": {
         "heading": "You may also like",
-        "description": "<p>Combine your style with these products<\/p>",
+        "description": "",
         "mobile_swipe": true,
-        "product_limit": 4,
+        "product_limit": 10,
         "columns_desktop": 4,
         "disable_top_spacing": true,
         "disable_bottom_spacing": false
+      }
+    },
+    "newsletter": {
+      "type": "myusa-newsletter",
+      "settings": {
+        "description": "Get offers, new arrivals, and more"
       }
     }
   },
@@ -706,6 +735,8 @@
     "1663667029efc274af",
     "16625458859c68803a",
     "1662552569cce2536d",
-    "product-recommendations"
+    "product-recommendations",
+    "recently-viewed",
+    "newsletter"
   ]
 }
